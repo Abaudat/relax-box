@@ -1,15 +1,15 @@
 /* Relax Box — hub (the room) */
 [hidden] { display: none !important; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: var(--rb-night); color: var(--rb-cream); font-family: var(--rb-font-ui); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #161010; color: var(--rb-cream); font-family: var(--rb-font-ui); }
 body { overscroll-behavior: none; }
 
 /* ---------- room: the stage is the plate at "object-fit: cover" size, centred ---------- */
-#room { position: fixed; inset: 0; overflow: hidden; }
+#room { position: fixed; inset: 0; overflow: hidden; background: #161010; }
 #stage {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   /* CSS first-paint guess; hub.js sets exact pixels */
-  width: max(100vw, 177.778vh); height: max(100vh, 56.25vw);
+  width: min(135vw, 177.778vh); height: min(76vw, 100vh);
   background: var(--ph-landscape) center / 100% 100% no-repeat,
     radial-gradient(60% 45% at 78% 40%, rgba(242,166,90,.28), transparent 70%),
     radial-gradient(40% 50% at 18% 30%, rgba(79,124,122,.35), transparent 70%),
@@ -17,7 +17,7 @@ body { overscroll-behavior: none; }
 }
 @media (max-aspect-ratio: 9/10) {
   #stage {
-    width: max(100vw, 56.25vh); height: max(100vh, 177.778vw);
+    width: min(100vw, 70vh); height: min(177.778vw, 124.4vh);
     background: var(--ph-portrait) center / 100% 100% no-repeat,
       radial-gradient(70% 30% at 76% 66%, rgba(242,166,90,.28), transparent 70%),
       radial-gradient(50% 18% at 50% 18%, rgba(79,124,122,.4), transparent 70%),

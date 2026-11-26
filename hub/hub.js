@@ -49,7 +49,10 @@ async function loadLayout() {
 function fit() {
   if (!F) return;
   const W = room.clientWidth, H = room.clientHeight;
-  const s = Math.max(W / F.w, H / F.h);
+  // Fit the diorama itself (not the whole plate) inside the screen; the plate's dark margins
+  // match the page background, so any leftover space blends in seamlessly.
+  const c = F.content || (F.h > F.w ? { w: 1, h: 0.8 } : { w: 0.74, h: 1 });
+  const s = Math.min(W / (F.w * c.w), H / (F.h * c.h));
   const sw = Math.round(F.w * s), sh = Math.round(F.h * s);
   stage.style.width = sw + 'px'; stage.style.height = sh + 'px';
   live.resize(sw, sh);
