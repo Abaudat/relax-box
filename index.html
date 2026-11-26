@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1d16">
+<title>Relax Box</title>
+<meta name="description" content="A rainy-evening room that’s always open. Pull a box off the shelf, play something gentle, and put it back whenever you like.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="hub/hub.css">
+<!-- Inline blurred placeholders: paste the data URIs from assets/room/placeholder.json here. -->
+<style>:root { --ph-portrait: none; --ph-landscape: none; }</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232b1d16'/><rect x='7' y='12' width='18' height='13' rx='2' fill='%23c97b6b'/><rect x='7' y='9' width='18' height='5' rx='2' fill='%23f2a65a'/></svg>">
+<script type="module" src="hub/hub.js"></script>
+</head>
+<body>
+<main id="room">
+  <div id="stage">
+    <canvas id="decor" aria-hidden="true"></canvas>
+    <picture id="plate">
+      <source type="image/avif" media="(max-aspect-ratio: 9/10)" srcset="assets/room/plate-portrait.avif">
+      <source type="image/webp" media="(max-aspect-ratio: 9/10)" srcset="assets/room/plate-portrait.webp">
+      <source type="image/avif" srcset="assets/room/plate-landscape.avif">
+      <img src="assets/room/plate-landscape.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high">
+    </picture>
+    <canvas id="live" aria-hidden="true"></canvas>
+    <button id="cat" class="rb-focus" hidden>
+      <img alt="" draggable="false" hidden>
+      <svg class="cat-svg" viewBox="0 0 120 64" aria-hidden="true"><path d="M104 46c10-2 13-14 6-20" fill="none" stroke="#b9773f" stroke-width="7" stroke-linecap="round"/><ellipse cx="62" cy="44" rx="44" ry="18" fill="#d99a5e"/><path d="M40 33c6 4 9 10 9 18M58 28c4 6 5 14 4 22M76 30c2 6 2 13 0 20" stroke="#c07f45" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="26" cy="42" r="15" fill="#e0a466"/><path d="M14 33l3-15 10 10zM30 28l9-11 3 15z" fill="#e0a466"/><path d="M17 31l2-8 5 5zM33 27l5-6 1 8z" fill="#c97b6b"/><path d="M18 44q3 3 6 0M29 44q3 3 6 0" stroke="#2b1d16" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="62" cy="58" rx="30" ry="3" fill="#2b1d16" opacity=".15"/></svg>
+    </button>
+    <div id="shelf"></div>
+  </div>
+</main>
+
+<header id="chrome">
+  <h1 class="rb-title" id="brand">Relax Box</h1>
+  <div id="controls">
+    <label class="rb-btn rb-btn-ghost" id="langWrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c-3 3.2-3 13.8 0 17M12 3.5c3 3.2 3 13.8 0 17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <select id="lang"></select>
+    </label>
+    <button id="mute" class="rb-btn rb-btn-ghost rb-btn-icon" aria-pressed="false">
+      <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="card" class="rb-panel" hidden>
+  <h2 class="rb-title"></h2>
+  <p></p>
+  <button class="rb-btn rb-btn-primary" type="button"></button>
+</div>
+
+<div id="fade" aria-hidden="true"></div>
+<noscript><p style="position:fixed;bottom:16px;left:16px;color:#f5e9d7;font-family:sans-serif">Relax Box needs JavaScript.</p></noscript>
+</body>
+</html>
