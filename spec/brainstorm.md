@@ -21,3 +21,12 @@ Options proposed: (1) rainy-evening room, (2) pastel paper craft, (3) twilight g
 Window fog doodles, tea brewing, shelf tidy, cat grooming, pottery wheel, puddle ripples/chimes.
 Idea floated: Purrdozer's cat becomes the Relax Box house cat, present in the room and across games.
 - **User decision:** build the *structure* (hub + shared theme + Purrdozer integrated) first; new games come in a second phase.
+
+### Spec draft v1 feedback (user)
+- **Don't show when a game was last played.** Don't mark never-played games as "New".
+- **Don't use Purrdozer's cat** — but a (different) cat in the room is welcome.
+- Main menu visuals must be **really cozy, cute and nice looking**. Explicitly *not* the "everything procedural in code" approach used for Purrdozer — those graphics looked weak.
+- Tooling discussion: Blender MCP is connected. Options were Blender + CC0 assets, an image-gen tool, or user art.
+  - **User decision:** use Blender — importing/modifying existing assets or modelling from scratch are both fine.
+  - **Constraint:** the site must stay **light**, and/or stream content, so it opens fast.
+- Resulting direction: pre-render the room in Blender (Cycles) to compressed images instead of shipping 3D; layer live elements on top; separate portrait/landscape framings; tiny inline placeholder then fade-in; games load only when opened.
