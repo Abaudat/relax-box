@@ -3,6 +3,8 @@
   "portrait": {
     "w": 1080, "h": 1920,
     "placeholder": "",
+    "plate": { "avif": "assets/room/plate-portrait.avif", "webp": "assets/room/plate-portrait.webp" },
+    "box": "assets/boxes/{id}-portrait.webp",
     "window": [[0.22, 0.07], [0.78, 0.065], [0.79, 0.30], [0.21, 0.305]],
     "lamp": { "x": 0.86, "y": 0.70, "r": 0.34 },
     "steam": { "x": 0.25, "y": 0.80 },
@@ -22,6 +24,8 @@
   "landscape": {
     "w": 1920, "h": 1080,
     "placeholder": "",
+    "plate": { "avif": "assets/room/plate-landscape.avif", "webp": "assets/room/plate-landscape.webp" },
+    "box": "assets/boxes/{id}-landscape.webp",
     "window": [[0.08, 0.10], [0.29, 0.09], [0.30, 0.56], [0.07, 0.57]],
     "lamp": { "x": 0.80, "y": 0.36, "r": 0.22 },
     "steam": { "x": 0.70, "y": 0.73 },

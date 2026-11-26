@@ -64,6 +64,7 @@ const place = (el, r) => {
 function applyFraming() {
   F = layout[key];
   if (F.placeholder) stage.style.backgroundImage = `url("${F.placeholder}")`;
+  syncPlateSources();
   fit();
   live.setFrame(F);
   buildShelf();
@@ -71,6 +72,29 @@ function applyFraming() {
 }
 
 // ---------- plate ----------
+// index.html ships <source>s with the default paths so the plate starts downloading before
+// layout.json arrives; if a framing lists other paths ("plate": {avif, webp}), switch to them.
+function syncPlateSources() {
+  const pic = $('#plate');
+  let changed = false;
+  for (const k of ['portrait', 'landscape']) {
+    const want = layout[k].plate, isP = k === 'portrait';
+    if (!want || !(want.avif || want.webp)) continue;
+    for (const t of isP ? ['avif', 'webp'] : ['avif']) { // landscape WebP is the <img> itself
+      const url = want[t];
+      let s = pic.querySelector(`source[type="image/${t}"]${isP ? '[media]' : ':not([media])'}`);
+      if (!url) { if (s) s.remove(); continue; }
+      if (!s) { s = document.createElement('source'); s.type = 'image/' + t; if (isP) s.media = '(max-aspect-ratio: 9/10)'; pic.insertBefore(s, isP ? (pic.querySelector('source:not([media])') || img) : img); }
+      if (s.getAttribute('srcset') !== url) { s.setAttribute('srcset', url); changed = true; }
+    }
+    if (!isP && want.webp && img.getAttribute('src') !== want.webp) { img.setAttribute('src', want.webp); changed = true; }
+  }
+  // the default paths may have failed already: give the layout's paths a chance
+  if (changed && stylised) {
+    stylised = false; stage.classList.remove('stylised');
+    setTimeout(() => { if (img.complete) { if (img.naturalWidth) onPlate(); else onPlateError(); } }, 60);
+  }
+}
 function onPlate() { stage.classList.add('plate-ok'); setStylised(false); }
 function onPlateError() {
   // AVIF missing (or undecodable)? drop those sources and let <picture> fall back to WebP
@@ -112,11 +136,12 @@ let selected = null, lastPointer = '';
 function buildShelf() {
   hideCard(true);
   shelf.textContent = '';
+  shelf.classList.toggle('exact', !!F.box);
   const games = getOrder(GAMES);
   if (games.length > F.slots.length) console.warn('Relax Box: more games than shelf slots');
   const empties = [];
   F.slots.forEach((s, i) => {
-    if (i < games.length) { shelf.appendChild(makeBox(games[i], s)); return; }
+    if (i < games.length) { shelf.appendChild(makeBox(games[i], s, F.box ? F.box.replace('{id}', games[i].id) : games[i].box)); return; }
     const el = document.createElement('div');
     el.className = 'slot'; el.setAttribute('aria-hidden', 'true'); place(el, s);
     shelf.appendChild(el); empties.push([el, i]);
@@ -134,14 +159,14 @@ function buildShelf() {
 }
 function stylisedFiller(el, i) { el.classList.add('books', ['a', 'alt', 'plant'][i % 3]); }
 
-function makeBox(game, s) {
+function makeBox(game, s, src) {
   const el = document.createElement('button');
   el.className = 'slot box'; el.type = 'button'; el.dataset.id = game.id;
   place(el, s);
   el.style.setProperty('--box', game.color || '');
   const im = new Image(); im.alt = ''; im.draggable = false; im.decoding = 'async';
   im.onerror = () => el.classList.add('noimg');
-  im.src = game.box;
+  im.src = src;
   const fb = document.createElement('span'); fb.className = 'fallback';
   el.append(im, fb);
   labelBox(el, game);

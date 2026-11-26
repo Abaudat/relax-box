@@ -36,6 +36,8 @@ body { overscroll-behavior: none; }
 #shelf { position: absolute; inset: 0; pointer-events: none; }
 .slot { position: absolute; pointer-events: none; }
 .slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; user-select: none; -webkit-user-drag: none; }
+/* per-framing box/filler art is cropped exactly to the slot rect */
+#shelf.exact .slot > img { object-fit: fill; }
 .box {
   container-type: size;
   pointer-events: auto; appearance: none; border: 0; padding: 0; margin: 0; background: none; cursor: pointer;
