@@ -28,7 +28,7 @@ Relax Box is one cozy place, not a menu of unrelated apps. Every minigame shares
 ## The room (hub)
 ### Composition
 - Isometric diorama of a small cozy room at night, viewed slightly from above.
-- **Elements:** a window with rain running down it and a dim blue night outside; a wooden shelf holding the game boxes and decorations (books, a plant, a candle, small knick-knacks); a lamp casting warm light; an armchair with a knitted blanket; a mug with steam; a rug; a sleeping cat on the armchair.
+- **Elements:** a window with rain running down it and a dim blue night outside; a wooden shelf holding the game boxes and decorations (books, a plant, a candle, small knick-knacks); a lamp casting warm light; an armchair with only the sleeping cat on it; a side table with a steaming mug; a rug; fairy lights.
 - Always evening; no day/night cycle.
 
 ### Framings

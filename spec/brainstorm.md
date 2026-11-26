@@ -30,3 +30,6 @@ Idea floated: Purrdozer's cat becomes the Relax Box house cat, present in the ro
   - **User decision:** use Blender — importing/modifying existing assets or modelling from scratch are both fine.
   - **Constraint:** the site must stay **light**, and/or stream content, so it opens fast.
 - Resulting direction: pre-render the room in Blender (Cycles) to compressed images instead of shipping 3D; layer live elements on top; separate portrait/landscape framings; tiny inline placeholder then fade-in; games load only when opened.
+
+### Session 1 — prototype feedback
+- User: remove the cushion from the armchair; leave only the cat. (Pillow and draped blanket removed.)
