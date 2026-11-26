@@ -13,21 +13,23 @@ export const LAYOUT = {
   belt: { x0: 8.4, x1: 11.6, s0: 34, s1: 58 },  // conveyor lane (crosses the chasm)
 };
 
+// Zone colours are toned to sit in the Relax Box palette (deep brown, wood, amber, teal, rose)
+// while keeping each zone's identity.
 export const ZONES = [
-  { id: 'quarry', value: 1, gemR: 0.26, gemCount: 1400, gem: 'marble', gemColor: 0x0d55e6, gemEmissive: 0x021240,
-    ground: 0x8b6a55, ground2: 0x7d5e4a, side: 0x5a3b2a, rim: 0x9c6c52, rocks: true, abyss: 0x24150e, fog: 0x3b2a22,
-    pillar: 0x7a3cff, decor: 'quarry' },
-  { id: 'lava', value: 10, gemR: 0.31, gemCount: 1300, gem: 'crystal', gemColor: 0xc23dff, gemEmissive: 0x5a0a99,
-    ground: 0x4a3f45, ground2: 0x41373c, side: 0x261d22, rim: 0x5a4a52, rocks: true, abyss: 0xff5a1a, lava: true, fog: 0x4a2620,
-    smoke: 0xffd6c0, pillar: 0xff7a1a, decor: 'lava' },
-  { id: 'ice', value: 100, gemR: 0.36, gemCount: 1200, gem: 'orb', gemColor: 0xf2f5fa, gemEmissive: 0x000000,
-    ground: 0x41607d, ground2: 0x3a5772, side: 0x22374d, rim: 0x6f93b3, rocks: true, abyss: 0x0a2138, fog: 0x2b4560,
-    smoke: 0x9fc4e0, pillar: 0x3fa3ff, decor: 'ice' },
-  { id: 'jungle', value: 1000, gemR: 0.42, gemCount: 1100, gem: 'emerald', gemColor: 0x10b862, gemEmissive: 0x02552a,
-    ground: 0x6f7a4c, ground2: 0x626d42, side: 0x3f4a2e, rim: 0x8c917c, rocks: true, abyss: 0x0f3320, fog: 0x3f5a35,
-    smoke: 0xd8f0d0, pillar: 0xd6b16a, decor: 'jungle' },
+  { id: 'quarry', value: 1, gemR: 0.26, gemCount: 1400, gem: 'marble', gemColor: 0x2f78c8, gemEmissive: 0x061a38,
+    ground: 0x8e6a52, ground2: 0x806048, side: 0x5a3b2a, rim: 0x9c6c52, rocks: true, abyss: 0x24150e, fog: 0x3a281e,
+    pillar: 0xc97b6b, decor: 'quarry' },
+  { id: 'lava', value: 10, gemR: 0.31, gemCount: 1300, gem: 'crystal', gemColor: 0xe0506a, gemEmissive: 0x6a1226,
+    ground: 0x4c3c35, ground2: 0x43352e, side: 0x281d18, rim: 0x5e4a40, rocks: true, abyss: 0xf2662a, lava: true, fog: 0x45251b,
+    smoke: 0xf5dcc8, pillar: 0xf2894a, decor: 'lava' },
+  { id: 'ice', value: 100, gemR: 0.36, gemCount: 1200, gem: 'orb', gemColor: 0xf2f2ee, gemEmissive: 0x000000,
+    ground: 0x4d6c6b, ground2: 0x45625f, side: 0x273c3c, rim: 0x86aaa5, rocks: true, abyss: 0x10282a, fog: 0x2a4442,
+    smoke: 0xbcd8d2, pillar: 0x6fb3ab, decor: 'ice' },
+  { id: 'jungle', value: 1000, gemR: 0.42, gemCount: 1100, gem: 'emerald', gemColor: 0x2fae6a, gemEmissive: 0x064a26,
+    ground: 0x6f7650, ground2: 0x636a46, side: 0x404530, rim: 0x8f8f78, rocks: true, abyss: 0x16281a, fog: 0x354531,
+    smoke: 0xdcecd0, pillar: 0xd6b16a, decor: 'jungle' },
   { id: 'vault', value: 10000, gemR: 0.5, gemCount: 1000, gem: 'nugget', gemColor: 0xffc23a, gemEmissive: 0x3a2000,
-    ground: 0x55306f, ground2: 0x4a2963, side: 0x26123a, rim: 0xe0b043, abyss: 0x140822, fog: 0x2a1640,
+    ground: 0x6a3a2e, ground2: 0x5e3327, side: 0x2e1b14, rim: 0xe0b043, abyss: 0x1a0f0a, fog: 0x2b1d16,
     pillar: 0xe0b043, decor: 'vault' },
 ];
 
@@ -67,12 +69,12 @@ export function upgradeCost(type, level, zone) {
 
 // Pads on the pad island (local coords)
 export const PADS = [
-  { type: 'blade', x: -10.5, s: 60.5, size: 4.4, color: '#ff8a1e' },
-  { type: 'speed', x: -10.5, s: 67.8, size: 4.4, color: '#19b8e6' },
-  { type: 'bridge', x: -4.2, s: 69.6, size: 4.4, color: '#c47a3a' },
-  { type: 'next', x: 4.6, s: 69.4, size: 5.0, color: '#2fc26a' },
-  { type: 'crusher', x: 10.6, s: 68.0, size: 4.4, color: '#9a4dff' },
-  { type: 'conveyor', x: 10.4, s: 61.2, size: 4.4, color: '#5b7a99' },
+  { type: 'blade', x: -10.5, s: 60.5, size: 4.4, color: '#e8893a' },
+  { type: 'speed', x: -10.5, s: 67.8, size: 4.4, color: '#4f9c98' },
+  { type: 'bridge', x: -4.2, s: 69.6, size: 4.4, color: '#a8703f' },
+  { type: 'next', x: 4.6, s: 69.4, size: 5.0, color: '#6aa35a' },
+  { type: 'crusher', x: 10.6, s: 68.0, size: 4.4, color: '#c4646e' },
+  { type: 'conveyor', x: 10.4, s: 61.2, size: 4.4, color: '#6b7f8a' },
 ];
 
 export const MASK_GEM = 1, MASK_COIN = 2, MASK_DOZER = 4, MASK_ALL = 7;

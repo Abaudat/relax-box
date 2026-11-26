@@ -1,4 +1,4 @@
-// Post-processing: bloom + tilt-shift miniature blur + grade (saturation, vignette)
+// Post-processing: bloom + tilt-shift miniature blur + grade (saturation, warm Relax Box tint, vignette)
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -13,9 +13,9 @@ const GradeShader = {
     uFocus: { value: 0.5 },
     uBand: { value: 0.16 },
     uBlur: { value: 7.0 },
-    uSat: { value: 1.18 },
+    uSat: { value: 1.06 },
     uVig: { value: 0.55 },
-    uTint: { value: new THREE.Color(1, 1, 1) },
+    uTint: { value: new THREE.Color(1.04, 0.99, 0.91) }  // warm lamplight grade,
   },
   vertexShader: /* glsl */`
     varying vec2 vUv;
@@ -39,7 +39,8 @@ const GradeShader = {
       float l = dot(col.rgb, vec3(0.2126, 0.7152, 0.0722));
       col.rgb = mix(vec3(l), col.rgb, uSat) * uTint;
       vec2 p = vUv - 0.5;
-      col.rgb *= 1.0 - uVig * dot(p, p) * 1.3;
+      float vg = uVig * dot(p, p) * 1.3;
+      col.rgb = mix(col.rgb, vec3(0.17, 0.11, 0.085), clamp(vg, 0.0, 1.0));
       gl_FragColor = col;
     }`,
 };

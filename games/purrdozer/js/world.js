@@ -70,9 +70,9 @@ function slab(x0, n0, x1, n1, topMat, sideMat, depth = 5) {
 function labelTexture(text, w = 256, h = 128, size = 92) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d');
-  g.font = `${size}px 'Lilita One', sans-serif`;
+  g.font = `800 ${size}px Nunito, sans-serif`;
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = '#2a1640';
+  g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = '#2b1d16';
   g.strokeText(text, w / 2, h / 2 + 4);
   g.fillStyle = '#ffffff'; g.fillText(text, w / 2, h / 2 + 4);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
@@ -280,13 +280,13 @@ export class World {
 
   decorMaker(type, rnd) {
     const M = this.decorMats || (this.decorMats = {
-      rock: std(0x8a6a4e, 0.9, 0, { flatShading: true }), cone: std(0xff6a1a, 0.5), white: std(0xffffff, 0.5),
-      barrel: std(0x3f7fd9, 0.5, 0.2), dark: std(0x2a2026, 0.9, 0, { flatShading: true }),
+      rock: std(0x8a6a4e, 0.9, 0, { flatShading: true }), cone: std(0xf2894a, 0.5), white: std(0xffffff, 0.5),
+      barrel: std(0x4f7c7a, 0.5, 0.2), dark: std(0x2a2026, 0.9, 0, { flatShading: true }),
       glow: std(0xff7a1a, 0.5, 0, { emissive: 0xff5a00, emissiveIntensity: 1.6 }),
       ice: std(0xbfe8ff, 0.1, 0.1, { flatShading: true, transparent: true, opacity: 0.85 }), snow: std(0xffffff, 0.8),
       trunk: std(0x7a5232, 0.9), leaf: std(0x3fa34d, 0.7, 0, { flatShading: true }), leaf2: std(0x67c25a, 0.7, 0, { flatShading: true }),
       stone: std(0xa8a68f, 0.9, 0, { flatShading: true }), moss: std(0x5c8a3a, 0.9),
-      gold: std(0xffc23a, 0.22, 1), chest: std(0x8a4a22, 0.6), purple: std(0x7a4aa8, 0.5),
+      gold: std(0xffc23a, 0.22, 1), chest: std(0x8a4a22, 0.6), purple: std(0xa8574a, 0.5),
     });
     const G = (geo, mat, x = 0, y = 0, z = 0, s = 1) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.setScalar(s); return m; };
     return () => {
@@ -331,7 +331,7 @@ export class World {
     cat.scale.setScalar(3.6);
     cat.position.y = 1.4;
     g.add(cat);
-    const ped = new THREE.Mesh(new RoundedBoxGeometry(4.6, 1.4, 4.2, 3, 0.25), std(0x4a2566, 0.5, 0.2));
+    const ped = new THREE.Mesh(new RoundedBoxGeometry(4.6, 1.4, 4.2, 3, 0.25), std(0x5a2e22, 0.5, 0.2));
     ped.position.y = 0.7; g.add(ped);
     const trim = new THREE.Mesh(new RoundedBoxGeometry(4.8, 0.25, 4.4, 2, 0.1), gold);
     trim.position.y = 1.35; g.add(trim);

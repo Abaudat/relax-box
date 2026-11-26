@@ -3,7 +3,7 @@
 > **Plow through oceans of gems with your bulldozer, crush them into avalanches of gold, and spend it all to get bigger.**
 > Yes, it's the mobile game from the ads — and this time it's real.
 
-### ▶️ [**Play it now in your browser**](https://abaudat.github.io/zombie-miner-clone/)
+### ▶️ [**Play it now in your browser**](https://abaudat.github.io/relax-box/games/purrdozer/)
 
 Desktop or phone — no install, no ads, no timers, no fail states. Just you, a cat in a hard hat, and thousands of physics-simulated marbles.
 
@@ -24,7 +24,7 @@ Desktop or phone — no install, no ads, no timers, no fail states. Just you, a 
 | | Zone | You're pushing | Worth |
 |---|---|---|---|
 | 🟤 | Dirt Quarry | Blue glass marbles | 1 |
-| 🌋 | Lava Canyon | Glowing purple crystals | 10 |
+| 🌋 | Lava Canyon | Glowing ruby crystals | 10 |
 | ❄️ | Ice Field | Chrome silver orbs | 100 |
 | 🌿 | Jungle Ruin | Emerald chunks | 1,000 |
 | 👑 | Treasure Vault | Solid gold nuggets | 10,000 |

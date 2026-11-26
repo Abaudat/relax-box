@@ -76,22 +76,22 @@ export class Pad {
     rr(g, 18, 18, W - 36, W - 36, 22); g.stroke(); g.setLineDash([]);
     drawIcon(g, this.type, W / 2, 62, 50);
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
-    g.lineJoin = 'round'; g.strokeStyle = 'rgba(42,22,64,0.6)'; g.lineWidth = 8;
-    let fs = 36; g.font = `${fs}px 'Lilita One', 'Hiragino Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif`;
-    while (g.measureText(label).width > 200 && fs > 18) { fs -= 2; g.font = `${fs}px 'Lilita One', 'Hiragino Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif`; }
+    g.lineJoin = 'round'; g.strokeStyle = 'rgba(43,29,22,0.6)'; g.lineWidth = 8;
+    let fs = 36; g.font = `800 ${fs}px Nunito, 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif`;
+    while (g.measureText(label).width > 200 && fs > 18) { fs -= 2; g.font = `800 ${fs}px Nunito, 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif`; }
     g.strokeText(label, W / 2, 118); g.fillText(label, W / 2, 118);
     const remain = fmt(cost - this.fill);
-    g.font = `62px 'Lilita One', sans-serif`;
+    g.font = `800 62px Nunito, sans-serif`;
     const tw = g.measureText(remain).width;
     drawCoin(g, W / 2 - tw / 2 - 16, 170, 19);
-    g.fillStyle = '#fff'; g.strokeStyle = 'rgba(42,22,64,0.6)'; g.lineWidth = 8;
+    g.fillStyle = '#fff'; g.strokeStyle = 'rgba(43,29,22,0.6)'; g.lineWidth = 8;
     g.strokeText(remain, W / 2 + 16, 173); g.fillText(remain, W / 2 + 16, 173);
     // fill bar
     rr(g, 34, 208, W - 68, 20, 10); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fill();
     const p = Math.min(1, this.fill / cost);
     if (p > 0) { rr(g, 34, 208, Math.max(20, (W - 68) * p), 20, 10); g.fillStyle = '#ffe14a'; g.fill(); }
     if (lvText) {
-      g.font = `26px 'Lilita One', sans-serif`;
+      g.font = `800 26px Nunito, sans-serif`;
       const w = g.measureText(lvText).width + 20;
       rr(g, W - 30 - w, 26, w, 34, 17); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fill();
       g.fillStyle = '#fff'; g.fillText(lvText, W - 30 - w / 2, 44);

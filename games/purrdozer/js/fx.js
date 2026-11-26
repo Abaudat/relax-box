@@ -41,7 +41,7 @@ export class FX {
   }
 
   confetti(x, y, z, n = 60, spread = 6) {
-    const cols = [0xff4d6d, 0xffd23f, 0x3ec1ff, 0x7bea5b, 0xb36bff, 0xffffff];
+    const cols = [0xc97b6b, 0xf2a65a, 0x6fb3ab, 0x9cc46a, 0xe8a0b0, 0xf5e9d7]; // Relax Box palette confetti
     for (let k = 0; k < n; k++) {
       const p = this.cfP[this.cfI]; const id = this.cfI; this.cfI = (this.cfI + 1) % CONF;
       p.life = 1.6 + Math.random() * 1.2; p.x = x; p.y = y; p.z = z;

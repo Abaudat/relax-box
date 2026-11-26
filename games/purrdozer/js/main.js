@@ -11,6 +11,13 @@ import { Sound } from './audio.js';
 import { Input } from './input.js';
 import { LANGS, detectLang, setLang, getLang, t } from './i18n.js';
 import { Post } from './post.js';
+import * as RB from '../../../shared/relaxbox.js';
+
+// Relax Box integration: last played, "Back to the room", shared language + mute
+RB.recordPlayed('purrdozer');
+RB.injectBackButton();
+const LANG_TO_LOCAL = { 'zh-Hans': 'zh-CN', 'zh-Hant': 'zh-TW' };
+const LANG_TO_SHARED = { 'zh-CN': 'zh-Hans', 'zh-TW': 'zh-Hant' };
 
 const SAVE_KEY = 'purrdozer-save-v1';
 const $ = id => document.getElementById(id);
@@ -40,7 +47,7 @@ function save() {
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {}
 }
 
-setLang(state.lang || detectLang());
+setLang(LANG_TO_LOCAL[RB.getLang()] || RB.getLang());
 
 // ---------- renderer / scene ----------
 const canvas = $('c');
@@ -61,9 +68,9 @@ scene.fog = new THREE.Fog(ZONES[0].fog, 62, 150);
 scene.background = new THREE.Color(ZONES[0].fog);
 
 const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 300);
-const hemi = new THREE.HemisphereLight(0xdfeaff, 0x8a6a4a, 0.6);
+const hemi = new THREE.HemisphereLight(0xe6eee8, 0x8a6a4a, 0.6);
 scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffeccc, 3.4);
+const sun = new THREE.DirectionalLight(0xffe6c4, 3.4);
 sun.castShadow = true;
 sun.shadow.mapSize.set(isTouch ? 1536 : 2048, isTouch ? 1536 : 2048);
 const sc = sun.shadow.camera; sc.left = -30; sc.right = 30; sc.top = 30; sc.bottom = -30; sc.near = 1; sc.far = 100;
@@ -78,7 +85,7 @@ const world = new World(scene);
 const bodies = new Bodies(scene, physics);
 const dozer = new Dozer(scene);
 const fx = new FX(scene, camera);
-const sound = new Sound(); sound.muted = !!state.muted;
+const sound = new Sound(); sound.muted = RB.isMuted();
 const input = new Input(canvas, $('joy'), $('knob'));
 
 const pads = [];
@@ -147,7 +154,7 @@ function buildLangs() {
   for (const [code, name] of LANGS) {
     const b = document.createElement('button');
     b.textContent = name; b.className = 'lang' + (code === getLang() ? ' on' : '');
-    b.onclick = () => { setLang(code); state.lang = code; save(); refreshTexts(); };
+    b.onclick = () => { RB.setLang(LANG_TO_SHARED[code] || code); };
     box.appendChild(b);
   }
 }
@@ -170,7 +177,9 @@ function refreshTexts() {
 }
 
 function setMuteIcon() { ui.mute.classList.toggle('muted', sound.muted); }
-ui.mute.onclick = (e) => { e.stopPropagation(); sound.init(); sound.setMuted(!sound.muted); state.muted = sound.muted; setMuteIcon(); save(); };
+ui.mute.onclick = (e) => { e.stopPropagation(); sound.init(); RB.setMuted(!sound.muted); };
+RB.onMuteChange(m => { sound.setMuted(m); setMuteIcon(); });
+RB.onLangChange(l => { setLang(LANG_TO_LOCAL[l] || l); refreshTexts(); });
 
 let toastTimer = 0;
 function toast(text) {
@@ -520,7 +529,7 @@ function frame(now) {
 
 // ---------- boot ----------
 async function boot() {
-  try { await Promise.race([document.fonts.load("40px 'Lilita One'"), new Promise(r => setTimeout(r, 2500))]); } catch (_) {}
+  try { await Promise.race([Promise.all([document.fonts.load("800 40px Nunito"), document.fonts.load("800 40px Fraunces")]), new Promise(r => setTimeout(r, 2500))]); } catch (_) {}
   rebuildWorld();
   spawnFields();
   applyLevels();
