@@ -142,9 +142,10 @@ function buildShelf() {
   shelf.classList.toggle('exact', !!F.box);
   const games = getOrder(GAMES);
   if (games.length > F.slots.length) console.warn('Relax Box: more games than shelf slots');
+  shelf.style.setProperty('--n', games.length);
   const empties = [];
   F.slots.forEach((s, i) => {
-    if (i < games.length) { shelf.appendChild(makeBox(games[i], s, F.box ? F.box.replace('{id}', games[i].id) : games[i].box)); return; }
+    if (i < games.length) { const b = makeBox(games[i], s, F.box ? F.box.replace('{id}', games[i].id) : games[i].box); b.style.setProperty('--i', i); shelf.appendChild(b); if (i === 0) addHint(b); return; }
     const el = document.createElement('div');
     el.className = 'slot'; el.setAttribute('aria-hidden', 'true'); place(el, s);
     shelf.appendChild(el); empties.push([el, i]);
@@ -189,6 +190,17 @@ function labelBox(el, game) {
   const g = GAMES.find(x => x.id === game.id) || game;
   el.setAttribute('aria-label', `${pick(g.name)} — ${pick(g.desc)}`);
   el.querySelector('.fallback').textContent = pick(g.name);
+  let tag = el.querySelector('.tag');
+  if (!tag) { tag = document.createElement('span'); tag.className = 'tag'; tag.setAttribute('aria-hidden', 'true'); el.appendChild(tag); }
+  tag.textContent = pick(g.name);
+}
+const HINT_KEY = 'relaxbox.openedOnce';
+const hintWanted = () => { try { return !localStorage.getItem(HINT_KEY); } catch (_) { return true; } };
+function addHint(el) {
+  if (!hintWanted() || shelf.querySelector('.hint')) return;
+  const h = document.createElement('span'); h.className = 'hint'; h.setAttribute('aria-hidden', 'true');
+  h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  el.appendChild(h);
 }
 
 function select(el, game) {
@@ -253,6 +265,7 @@ addEventListener('keydown', e => {
 // ---------- open a game ----------
 let opening = false;
 function open(el, game) {
+  try { localStorage.setItem(HINT_KEY, '1'); } catch (_) {}
   if (opening) return;
   opening = true;
   hideCard();

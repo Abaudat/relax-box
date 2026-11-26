@@ -48,6 +48,53 @@ body { overscroll-behavior: none; }
 .box::before { content: ''; position: absolute; inset: -8px -6px -4px; min-width: 48px; min-height: 48px; }
 .box:hover, .box.sel, .box:focus-visible { transform: translateY(-3%) scale(1.04); filter: drop-shadow(0 6px 10px rgba(43,29,22,.5)) drop-shadow(0 0 10px rgba(242,166,90,.35)); }
 .box:focus-visible { outline: none; }
+
+/* ---- make game boxes read as "pick me", not scenery ---- */
+/* decorations recede a touch so the games pop */
+.slot:not(.box) > img { filter: brightness(.82) saturate(.85); }
+/* soft lamplight glow that breathes on the box art */
+.box > img { animation: box-glow 4.2s ease-in-out infinite; }
+@keyframes box-glow {
+  0%, 100% { filter: drop-shadow(0 0 1.5px rgba(255,226,170,.95)) drop-shadow(0 0 8px rgba(242,166,90,.55)) brightness(1.08); }
+  50%      { filter: drop-shadow(0 0 2.5px rgba(255,236,190,1)) drop-shadow(0 0 20px rgba(242,166,90,.85)) brightness(1.2); }
+}
+/* an occasional gentle hop, staggered per box */
+.box { z-index: 3; scale: 1.08; animation: box-hop 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 1.3s + 2s); }
+/* warm pool of light on the shelf behind each game */
+.box::after {
+  content: ''; position: absolute; left: -18%; right: -18%; top: 10%; bottom: -6%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,190,110,.55), rgba(242,166,90,.18) 60%, transparent);
+  animation: box-pool 4.2s ease-in-out infinite;
+}
+@keyframes box-pool { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+/* first-visit pointer: a little bobbing chevron above the first box */
+.box .hint {
+  position: absolute; left: 50%; bottom: 104%; width: 26px; height: 26px; margin-left: -13px; pointer-events: none;
+  border-radius: 50%; background: var(--rb-cream); color: var(--rb-night); display: grid; place-items: center;
+  box-shadow: 0 3px 8px rgba(20,12,8,.5), 0 0 14px rgba(242,166,90,.6);
+  animation: hint-bob 1.6s ease-in-out infinite;
+}
+.box .hint svg { width: 14px; height: 14px; }
+@keyframes hint-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+@keyframes box-hop {
+  0%, 88%, 100% { translate: 0 0; rotate: 0deg; }
+  91% { translate: 0 -7%; rotate: -2deg; }
+  94% { translate: 0 0; rotate: 1deg; }
+  96% { translate: 0 -2%; rotate: 0deg; }
+}
+.box:hover, .box.sel, .box:focus-visible, .box.pull { animation: none; }
+/* little cream name label pinned to the shelf lip */
+.box .tag {
+  position: absolute; left: 50%; top: 90%; z-index: 2; transform: translateX(-50%) rotate(-1.5deg);
+  padding: .18em .6em .22em; border-radius: .45em; white-space: nowrap; pointer-events: none;
+  font: 700 clamp(11px, 15cqw, 16px)/1.1 var(--rb-font-title); color: var(--rb-night);
+  background: var(--rb-cream); box-shadow: 0 2px 5px rgba(20,12,8,.45), inset 0 -2px 0 rgba(107,70,48,.18);
+}
+.box .tag::before { /* tiny brass pin */
+  content: ''; position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px;
+  border-radius: 50%; background: #c99a5a; box-shadow: 0 1px 1px rgba(0,0,0,.4);
+}
+@media (prefers-reduced-motion: reduce) { .box, .box > img, .box::after, .box .hint { animation: none; } }
 .box:focus-visible::after { content: ''; position: absolute; inset: -5px; border-radius: 10px; border: 3px solid var(--rb-amber); }
 .box.pull { transform: translateY(12%) scale(1.35); filter: drop-shadow(0 18px 22px rgba(43,29,22,.55)) drop-shadow(0 0 22px rgba(242,166,90,.5)); transition-duration: .5s; z-index: 2; }
 .box .fallback { display: none; }
