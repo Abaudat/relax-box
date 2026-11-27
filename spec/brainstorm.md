@@ -55,3 +55,6 @@ Cross-cutting hook floated: **what you make in a game shows up in the room.**
 - **Bind-off: a little ceremony.**
 - **Scope: single pass** — no "first version"; all five projects (mug cozy, coaster, window bunting, scarf, cat blanket) ship together.
 - Spec drafted at `games/cozy-knit/spec/spec.md`.
+
+### Spec approved (user)
+- User approved the Cozy Knit spec as drafted; spec frozen.
