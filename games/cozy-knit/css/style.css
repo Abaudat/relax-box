@@ -54,8 +54,14 @@ body.portrait #yarnBar.wide { grid-template-columns: repeat(6, 42px); }
 /* ---------- menu sheet ---------- */
 #sheet { position: fixed; z-index: 30; color: var(--rb-night); background: rgba(245, 233, 215, .97); 
   transition: transform .35s cubic-bezier(.2, .8, .3, 1), opacity .3s ease; opacity: 0; }
-#sheetBody { padding: 18px 18px calc(18px + var(--rb-safe-b)); overflow-y: auto; max-height: 100%; }
-body.portrait #sheet { left: 0; right: 0; bottom: 0; max-height: 54vh; max-height: 54dvh; border-radius: 22px 22px 0 0; transform: translateY(30px); }
+#sheet { display: flex; flex-direction: column; overflow: hidden; }
+#sheetBody { flex: 1 1 auto; min-height: 0; padding: 18px 18px calc(18px + var(--rb-safe-b)); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+body.portrait #sheet .bigpv { min-height: 0; padding: 10px; margin-bottom: 10px; }
+body.portrait .slots { margin: 2px 0 8px; }
+body.portrait .slots .yarn { width: 48px; height: 48px; }
+body.portrait .palette { gap: 2px; margin-bottom: 10px; }
+body.portrait .palette .yarn { width: 42px; height: 42px; }
+body.portrait #sheet { left: 0; right: 0; bottom: 0; max-height: 58vh; max-height: 58dvh; border-radius: 22px 22px 0 0; transform: translateY(30px); }
 body:not(.portrait) #sheet { right: calc(14px + var(--rb-safe-r)); top: calc(64px + var(--rb-safe-t)); bottom: 14px; width: min(430px, 44vw); transform: translateX(30px); }
 body #sheet.show, body:not(.portrait) #sheet.show { opacity: 1; transform: none; }
 #sheet h1 { font-size: 30px; margin: 0; color: var(--rb-wood); }

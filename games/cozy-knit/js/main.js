@@ -678,7 +678,7 @@ function renderScreen() {
     const p = PROJECT[arg], ch = p.charts.find(c => c.id === draft.chart);
     const head = el('div', 'head'); head.append(backBtn(() => openScreen('charts', p.id)), el('h2', 'rb-title', tr('pickColours')));
     box.append(head);
-    const pv = el('div', 'bigpv'); pv.append(pieceCanvas(el('canvas'), p, chartColour(ch, draft.slots), P ? 230 : 260, P ? 120 : 160, 'stitch')); box.append(pv);
+    const pv = el('div', 'bigpv'); pv.append(pieceCanvas(el('canvas'), p, chartColour(ch, draft.slots), P ? 200 : 260, P ? 84 : 160, 'stitch')); box.append(pv);
     const slots = el('div', 'slots');
     draft.slots.forEach((yi, si) => {
       const b = el('button', 'yarn' + (si === draft.sel ? ' sel' : '')); b.type = 'button';
