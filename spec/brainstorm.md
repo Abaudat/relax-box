@@ -33,28 +33,3 @@ Idea floated: Purrdozer's cat becomes the Relax Box house cat, present in the ro
 
 ### Session 1 — prototype feedback
 - User: remove the cushion from the armchair; leave only the cat. (Pillow and draped blanket removed.)
-
-## Session 2 — 2026-11-27 — second minigame
-
-### Ideas proposed
-Window Fog (draw on fogged glass), Rain Chimes (vessels catch raindrops → generative music), Steeping (tea brewing + recipe book), Knit by Lamplight, Paper Boats (gutter stream), Windowsill Garden.
-Cross-cutting hook floated: **what you make in a game shows up in the room.**
-
-### Decision
-- **User picked: Knit by Lamplight.** Knit row by row at your own pace, choose yarn colours, a pattern builds up, the room cat bats at the yarn; finished pieces appear in the hub room.
-
-### Core design choices (user)
-- **Stitch input: needle gesture** — a small physical motion per stitch (loop/swipe mimicking the real needle move).
-  - Risk noted: repetition over a long piece. Proposed mitigation: a continuous circular motion keeps knitting (one loop = one stitch, like turning a crank), and projects stay small.
-- **Patterns: both** — preset charts per project (swap colours from a yarn basket, motif appears as you knit) *and* a freeform mode (change colour any time: stripes, own motifs).
-- **Room tie-in: fixed spots** — each project type has one place in the hub (scarf on the armchair, mug cozy, blanket under the cat), drawn in the player's colours over the Blender plate.
-- **Visuals: Blender + canvas** — pre-rendered lamplit lap/armchair close-up matching the hub; the fabric is drawn live in 2D with a yarn-textured stitch sprite.
-
-### Answers (user)
-- **Name: Cozy Knit** (id `cozy-knit`).
-- **Bind-off: a little ceremony.**
-- **Scope: single pass** — no "first version"; all five projects (mug cozy, coaster, window bunting, scarf, cat blanket) ship together.
-- Spec drafted at `games/cozy-knit/spec/spec.md`.
-
-### Spec approved (user)
-- User approved the Cozy Knit spec as drafted; spec frozen.

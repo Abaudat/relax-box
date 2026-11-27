@@ -10,7 +10,7 @@ OUT = os.environ.get("RB_OUT") or os.path.join(ROOT, "art", "final")
 ROOM = os.path.join(ROOT, "assets", "room"); BOXES = os.path.join(ROOT, "assets", "boxes"); MEDIA = os.path.join(ROOT, "media")
 for d in (ROOM, BOXES, MEDIA): os.makedirs(d, exist_ok=True)
 raw = json.load(open(os.path.join(OUT, "layout-raw.json")))
-GAMES = ["purrdozer", "cozy-knit"]
+GAMES = ["purrdozer"]
 
 def save(im, base, q_webp=82, q_avif=55, avif=False):
     im.save(base + ".webp", "WEBP", quality=q_webp, method=6)

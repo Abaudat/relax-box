@@ -3,7 +3,6 @@ import { GAMES } from '../shared/games.js';
 import { getOrder, isMuted, setMuted, onMuteChange, getLang, setLang, onLangChange, LANGS, t, pick } from '../shared/relaxbox.js';
 import { Live } from './live.js';
 import { Sound } from './sound.js';
-import { drawKnits } from './knits.js';
 
 const $ = s => document.querySelector(s);
 const room = $('#room'), stage = $('#stage'), img = $('#plate img'), shelf = $('#shelf');
@@ -73,7 +72,6 @@ function applyFraming() {
   live.setFrame(F);
   buildShelf();
   buildCat();
-  drawKnits($('#knits'), key);
 }
 
 // ---------- plate ----------
@@ -282,7 +280,7 @@ addEventListener('pageshow', e => {
   if (!e.persisted) return;
   opening = false; selected = null;
   fade.classList.remove('on');
-  if (F) { buildShelf(); drawKnits($('#knits'), key); }
+  if (F) buildShelf();
   sound.resume();
 });
 
@@ -346,9 +344,6 @@ function refreshTexts() {
   for (const el of shelf.querySelectorAll('.box')) labelBox(el, { id: el.dataset.id });
   if (cardFor) showCard(cardFor.el, cardFor.game);
 }
-
-// pieces finished in Cozy Knit (another tab, or coming back) appear in their spots
-addEventListener('storage', e => { if (e.key === 'relaxbox.roomKnits' && F) drawKnits($('#knits'), key); });
 
 // first interaction anywhere starts the ambience (browser autoplay rule)
 const kick = () => sound.start();

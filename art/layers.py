@@ -69,7 +69,6 @@ SLOT_D = 0.36
 # ---------------------------------------------------------------- game boxes
 GAMES = {
     'purrdozer': dict(body="#e9a94f", trim="#f5e9d7", cover=os.path.join(ART, "covers", "purrdozer.png")),
-    'cozy-knit': dict(body="#8fa882", trim="#f5e9d7", cover=os.path.join(ART, "covers", "cozy-knit.png")),
 }
 def make_game_box(gid, spec):
     parts = []
