@@ -1,0 +1,126 @@
+{
+ "portrait": {
+  "mugcozy": {
+   "x": 0.17962962962962964,
+   "y": 0.659375,
+   "w": 0.04537037037037037,
+   "h": 0.0234375,
+   "grid": [
+    14,
+    8
+   ],
+   "shade": "assets/room/knits/mugcozy-portrait.webp",
+   "map": "assets/room/knits/mugcozy-portrait-map.png"
+  },
+  "coaster": {
+   "x": 0.1648148148148148,
+   "y": 0.6651041666666667,
+   "w": 0.07222222222222222,
+   "h": 0.01875,
+   "grid": [
+    12,
+    12
+   ],
+   "shade": "assets/room/knits/coaster-portrait.webp",
+   "map": "assets/room/knits/coaster-portrait-map.png"
+  },
+  "bunting": {
+   "x": 0.37037037037037035,
+   "y": 0.25052083333333336,
+   "w": 0.2074074074074074,
+   "h": 0.06979166666666667,
+   "grid": [
+    40,
+    8
+   ],
+   "shade": "assets/room/knits/bunting-portrait.webp",
+   "map": "assets/room/knits/bunting-portrait-map.png"
+  },
+  "scarf": {
+   "x": 0.23425925925925925,
+   "y": 0.584375,
+   "w": 0.09444444444444444,
+   "h": 0.07708333333333334,
+   "grid": [
+    10,
+    44
+   ],
+   "shade": "assets/room/knits/scarf-portrait.webp",
+   "map": "assets/room/knits/scarf-portrait-map.png"
+  },
+  "blanket": {
+   "x": 0.07037037037037037,
+   "y": 0.6020833333333333,
+   "w": 0.1824074074074074,
+   "h": 0.050520833333333334,
+   "grid": [
+    22,
+    22
+   ],
+   "shade": "assets/room/knits/blanket-portrait.webp",
+   "map": "assets/room/knits/blanket-portrait-map.png"
+  }
+ },
+ "landscape": {
+  "mugcozy": {
+   "x": 0.36354166666666665,
+   "y": 0.7509259259259259,
+   "w": 0.022916666666666665,
+   "h": 0.03425925925925926,
+   "grid": [
+    14,
+    8
+   ],
+   "shade": "assets/room/knits/mugcozy-landscape.webp",
+   "map": "assets/room/knits/mugcozy-landscape-map.png"
+  },
+  "coaster": {
+   "x": 0.35572916666666665,
+   "y": 0.7620370370370371,
+   "w": 0.03854166666666667,
+   "h": 0.025925925925925925,
+   "grid": [
+    12,
+    12
+   ],
+   "shade": "assets/room/knits/coaster-landscape.webp",
+   "map": "assets/room/knits/coaster-landscape-map.png"
+  },
+  "bunting": {
+   "x": 0.5135416666666667,
+   "y": 0.11203703703703703,
+   "w": 0.09166666666666666,
+   "h": 0.12037037037037036,
+   "grid": [
+    40,
+    8
+   ],
+   "shade": "assets/room/knits/bunting-landscape.webp",
+   "map": "assets/room/knits/bunting-landscape-map.png"
+  },
+  "scarf": {
+   "x": 0.40520833333333334,
+   "y": 0.6333333333333333,
+   "w": 0.049479166666666664,
+   "h": 0.12407407407407407,
+   "grid": [
+    10,
+    44
+   ],
+   "shade": "assets/room/knits/scarf-landscape.webp",
+   "map": "assets/room/knits/scarf-landscape-map.png"
+  },
+  "blanket": {
+   "x": 0.31979166666666664,
+   "y": 0.6555555555555556,
+   "w": 0.09947916666666666,
+   "h": 0.08518518518518518,
+   "grid": [
+    22,
+    22
+   ],
+   "shade": "assets/room/knits/blanket-landscape.webp",
+   "map": "assets/room/knits/blanket-landscape-map.png"
+  }
+ }
+}

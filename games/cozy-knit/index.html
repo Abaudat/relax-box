@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2b1d16">
+<title>Cozy Knit · Relax Box</title>
+<meta name="description" content="Curl up under the lamp and knit something small, one soft loop at a time — then watch it find its place in the room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../shared/theme.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232b1d16'/><circle cx='16' cy='17' r='9' fill='%23c97b6b'/><path d='M9 13c4 3 10 3 14 0M8 18c5 3 11 3 16 0M10 22c4 2 8 2 12 0' stroke='%23f5e9d7' stroke-width='1.6' fill='none'/><path d='M5 6l20 18' stroke='%23e2c08f' stroke-width='2.2' stroke-linecap='round'/></svg>">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="stage">
+  <picture id="plate">
+    <source type="image/avif">
+    <img alt="" decoding="async">
+  </picture>
+  <canvas id="live" aria-hidden="true"></canvas>
+  <img id="cat" alt="" draggable="false">
+</div>
+<canvas id="work" aria-label="Knitting"></canvas>
+
+<div id="topbar">
+  <button id="doneBtn" class="rb-btn rb-btn-ghost" type="button" hidden></button>
+  <button id="mute" class="rb-btn rb-btn-ghost rb-btn-icon" type="button" aria-pressed="false">
+    <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<div id="hud" hidden>
+  <div id="chartCard" class="rb-panel"><canvas id="chartCv"></canvas><span id="rowLbl"></span></div>
+  <div id="yarnBar" class="rb-panel"></div>
+</div>
+<div id="hint" aria-live="polite"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M36 14a14 14 0 1 0 2 14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M38 6v9h-9" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b><span></span></div>
+
+<section id="sheet" class="rb-panel" hidden><div id="sheetBody"></div></section>
+
+<div id="finish" class="rb-panel" role="dialog" hidden>
+  <canvas></canvas>
+  <h2 class="rb-title"></h2>
+  <p></p>
+  <button class="rb-btn rb-btn-primary" type="button"></button>
+</div>
+<noscript><p style="position:fixed;bottom:16px;left:16px;color:#f5e9d7;font-family:sans-serif">Cozy Knit needs JavaScript.</p></noscript>
+</body>
+</html>

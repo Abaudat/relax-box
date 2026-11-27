@@ -2,3 +2,4 @@ out*/
 final/
 *.blend1
 __pycache__/
+knit_out/

@@ -31,6 +31,18 @@ export function getOrder(catalogue) {
     .map(e => e.g);
 }
 
+// ---------- knitted pieces shown in the room (written by Cozy Knit, drawn by the hub) ----------
+// piece: { w, h, cells: one char per cell, row-major from the top-left ('0'-'9','a'-'z' = palette index, '.' = none), palette: ['#hex', ...] }
+const K_KNITS = 'relaxbox.roomKnits';
+export function getRoomKnits() {
+  try { const m = JSON.parse(sget(K_KNITS) || '{}'); return m && typeof m === 'object' ? m : {}; } catch (_) { return {}; }
+}
+export function setRoomKnit(spot, piece) {
+  const m = getRoomKnits();
+  if (piece) m[spot] = piece; else delete m[spot];
+  sset(K_KNITS, JSON.stringify(m));
+}
+
 // ---------- mute ----------
 export const MUTE_EVENT = 'relaxbox:mute';
 export function isMuted() { return sget(K_MUTED) === '1'; }

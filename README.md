@@ -9,7 +9,8 @@
 Relax Box is one cozy place, not a menu of unrelated apps. Every minigame shares the room's lamplight, palette and quiet. There are no timers, no fail states and no sudden sounds, so you can come in at any moment, wind down, and leave.
 
 - **The room**: rain beads and trickles down the glass, the lamp glows softly, steam curls from a mug, and a cat sleeps in the armchair. Tap the cat and it purrs.
-- **The shelf**: each game is a box on the shelf, and the one you played last sits first. Tap a box and it slides out, the room fades to lamplight, and the game opens.
+- **The shelf**: each game is a box on the shelf, and the one you played last sits first.
+- **Your knits**: whatever you finish in Cozy Knit turns up in the room in your colours: a cozy on the mug, a coaster, bunting across the window, a scarf over the armchair, a blanket under the cat. Tap a box and it slides out, the room fades to lamplight, and the game opens.
 - **Sound**: soft rain on the window and a warm room tone, all generated live in your browser. There's one mute switch for the room and every game.
 - **Languages**: English · Español · Français · 日本語 · 简体中文 · 繁體中文
 
@@ -20,6 +21,7 @@ Works on desktop and phones. Everything is saved locally in your browser.
 | | Game | |
 |---|---|---|
 | 🐱 | **[Purrdozer](games/purrdozer/)** | Push oceans of gems into the crusher and watch them pour out as gold. |
+| 🧶 | **[Cozy Knit](games/cozy-knit/)** | Knit something small by lamplight, one soft loop at a time, and find it waiting in the room. |
 
 More boxes are on the way.
 

@@ -31,6 +31,9 @@ body { overscroll-behavior: none; }
 #stage.plate-ok #plate img { opacity: 1; }
 #stage.stylised #plate { display: none; }
 #live { pointer-events: none; }
+#knits { position: absolute; inset: 0; pointer-events: none; }
+#knits .knit { position: absolute; display: block; animation: knit-in 1.2s ease both; }
+@keyframes knit-in { from { opacity: 0; } }
 
 /* ---------- shelf ---------- */
 #shelf { position: absolute; inset: 0; pointer-events: none; }
