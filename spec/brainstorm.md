@@ -33,3 +33,12 @@ Idea floated: Purrdozer's cat becomes the Relax Box house cat, present in the ro
 
 ### Session 1 — prototype feedback
 - User: remove the cushion from the armchair; leave only the cat. (Pillow and draped blanket removed.)
+
+## Session 2 — 2026-11-27 — second minigame
+
+### Ideas proposed
+Window Fog (draw on fogged glass), Rain Chimes (vessels catch raindrops → generative music), Steeping (tea brewing + recipe book), Knit by Lamplight, Paper Boats (gutter stream), Windowsill Garden.
+Cross-cutting hook floated: **what you make in a game shows up in the room.**
+
+### Decision
+- **User picked: Knit by Lamplight.** Knit row by row at your own pace, choose yarn colours, a pattern builds up, the room cat bats at the yarn; finished pieces appear in the hub room.
