@@ -91,7 +91,18 @@ async function loadLayout() {
   try { const r = await fetch('assets/layout.json', { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (_) { /* below */ }
   return null;
 }
+// Mobile browsers with a bottom toolbar (e.g. Firefox) can cover the bottom of the layout viewport:
+// measure the visible area and keep bottom-anchored UI above it.
+function syncViewport() {
+  const vv = window.visualViewport, root = document.documentElement;
+  const vh = vv ? vv.height : innerHeight, top = vv ? vv.offsetTop : 0;
+  const hidden = Math.max(0, root.clientHeight - (top + vh));
+  root.style.setProperty('--vvh', vh + 'px');
+  root.style.setProperty('--vb', hidden + 'px');
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', syncViewport); visualViewport.addEventListener('scroll', syncViewport); }
 function fit() {
+  syncViewport();
   W = innerWidth; H = innerHeight; DPR = Math.min(devicePixelRatio || 1, 2);
   work.width = Math.round(W * DPR); work.height = Math.round(H * DPR);
   document.body.classList.toggle('portrait', portrait());

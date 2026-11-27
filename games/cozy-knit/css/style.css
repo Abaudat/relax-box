@@ -28,7 +28,7 @@ button { font: inherit; }
 #chartCard::before { content: ''; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--rb-rose); box-shadow: 0 2px 3px rgba(43, 29, 22, .4); }
 #chartCv { display: block; image-rendering: auto; border-radius: 3px; }
 #rowLbl { font-size: 13px; font-weight: 800; color: var(--rb-wood); white-space: nowrap; }
-#yarnBar { position: absolute; left: 50%; bottom: calc(12px + var(--rb-safe-b)); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 8px 12px;
+#yarnBar { position: absolute; left: 50%; bottom: calc(12px + var(--rb-safe-b) + var(--vb, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 8px 12px;
   background: rgba(74, 47, 32, .82); color: var(--rb-cream);  max-width: calc(100vw - 24px); flex-wrap: wrap; justify-content: center; }
 #yarnBar .note { font-size: 13px; opacity: .8; margin-left: 6px; max-width: 12em; line-height: 1.2; }
 .yarn { position: relative; width: 46px; height: 46px; padding: 3px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; transition: transform .15s ease; }
@@ -61,8 +61,8 @@ body.portrait .slots { margin: 2px 0 8px; }
 body.portrait .slots .yarn { width: 48px; height: 48px; }
 body.portrait .palette { gap: 2px; margin-bottom: 10px; }
 body.portrait .palette .yarn { width: 42px; height: 42px; }
-body.portrait #sheet { left: 0; right: 0; bottom: 0; max-height: 58vh; max-height: 58dvh; border-radius: 22px 22px 0 0; transform: translateY(30px); }
-body:not(.portrait) #sheet { right: calc(14px + var(--rb-safe-r)); top: calc(64px + var(--rb-safe-t)); bottom: 14px; width: min(430px, 44vw); transform: translateX(30px); }
+body.portrait #sheet { left: 0; right: 0; bottom: var(--vb, 0px); max-height: 58vh; max-height: calc(var(--vvh, 100dvh) * .58); border-radius: 22px 22px 0 0; transform: translateY(30px); }
+body:not(.portrait) #sheet { right: calc(14px + var(--rb-safe-r)); top: calc(64px + var(--rb-safe-t)); bottom: calc(14px + var(--vb, 0px)); width: min(430px, 44vw); transform: translateX(30px); }
 body #sheet.show, body:not(.portrait) #sheet.show { opacity: 1; transform: none; }
 #sheet h1 { font-size: 30px; margin: 0; color: var(--rb-wood); }
 #sheet h2 { font-size: 24px; margin: 0; color: var(--rb-wood); }
@@ -110,7 +110,7 @@ body.portrait .card .empty { width: 54px; height: 54px; }
 .toggle input:focus-visible + .sw { outline: 3px solid var(--rb-amber); outline-offset: 2px; }
 
 /* ---------- finish card ---------- */
-#finish { position: fixed; z-index: 45; left: 50%; bottom: calc(24px + var(--rb-safe-b)); transform: translate(-50%, 20px); width: min(340px, calc(100vw - 32px)); padding: 18px 20px 20px;
+#finish { position: fixed; z-index: 45; left: 50%; bottom: calc(24px + var(--rb-safe-b) + var(--vb, 0px)); transform: translate(-50%, 20px); width: min(340px, calc(100vw - 32px)); padding: 18px 20px 20px;
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; opacity: 0; transition: opacity .4s ease, transform .4s ease; }
 #finish.show { opacity: 1; transform: translate(-50%, 0); }
 #finish h2 { margin: 6px 0 0; font-size: 22px; color: var(--rb-wood); }
