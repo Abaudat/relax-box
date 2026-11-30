@@ -8,7 +8,7 @@ export const PAL = {
 };
 
 // coin colour tiers (instance colours): 0 = gold medal, 1.. = festival tower colours
-export const COIN_COLORS = ['#f6cf72', '#f3a493', '#9edcc6', '#a3cdef', '#c8b6ec', '#f7b9c8'];
+export const COIN_COLORS = ['#ffd36e', '#ff9c8a', '#7fe0c0', '#8cc9ff', '#c4a8ff', '#ffadc6'];
 
 export function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 export function tex(cv, { srgb = true, repeat = false, aniso = 4 } = {}) {
@@ -103,8 +103,9 @@ export function coinFaceTexture() {
 export function coinEdgeTexture() {
   const cv = canvas(64, 8), g = cv.getContext('2d');
   g.fillStyle = '#f2ede4'; g.fillRect(0, 0, 64, 8);
-  g.fillStyle = 'rgba(120,100,80,.35)'; for (let x = 0; x < 64; x += 4) g.fillRect(x, 0, 2, 8);
-  const t = tex(cv, { repeat: true }); t.repeat.set(6, 1); return t;
+  g.fillStyle = 'rgba(120,100,80,.12)'; for (let x = 0; x < 64; x += 4) g.fillRect(x, 0, 2, 8);
+  g.fillStyle = 'rgba(90,60,50,.45)'; g.fillRect(0, 0, 64, 1); g.fillRect(0, 7, 64, 1); // seam between stacked coins
+  const t = tex(cv, { repeat: true }); t.repeat.set(3, 1); return t;
 }
 
 // ------------------------------------------------------------------ playfield (seigaiha waves on mint)
@@ -176,33 +177,5 @@ export function marqueeTexture() {
   g.lineWidth = 14; g.strokeStyle = '#fff6e4'; g.strokeText('Coin Matsuri', W / 2, 160);
   g.fillStyle = PAL.plum; g.fillText('Coin Matsuri', W / 2, 160);
   drawSymbol(g, 'lantern', 92, H / 2, 120); drawSymbol(g, 'lantern', W - 92, H / 2, 120);
-  return tex(cv);
-}
-
-// ------------------------------------------------------------------ jackpot dish
-export const HOLES = 5, JP_HOLE = 0;
-export function dishTexture() {
-  const S = 512, cv = canvas(S, S), g = cv.getContext('2d'), c = S / 2;
-  const dg = g.createRadialGradient(c, c, 20, c, c, c); dg.addColorStop(0, '#6a4f8e'); dg.addColorStop(1, '#3a2f58');
-  g.beginPath(); g.arc(c, c, c - 4, 0, 7); g.fillStyle = dg; g.fill();
-  // spiral groove
-  g.strokeStyle = 'rgba(214,196,255,.45)'; g.lineWidth = 6; g.beginPath();
-  for (let a = 0; a < Math.PI * 6; a += 0.05) { const r = c - 22 - a / (Math.PI * 6) * (c * .16); g.lineTo(c + Math.cos(a) * r, c + Math.sin(a) * r); }
-  g.stroke();
-  // rim segments
-  const cols = [PAL.coral, PAL.mint, PAL.sky, PAL.butter, PAL.lilac];
-  for (let i = 0; i < 20; i++) { g.beginPath(); g.arc(c, c, c - 10, i / 20 * Math.PI * 2, (i + 1) / 20 * Math.PI * 2); g.strokeStyle = cols[i % 5]; g.lineWidth = 14; g.stroke(); }
-  // holes ring
-  const hr = c * 0.55;
-  for (let i = 0; i < HOLES; i++) {
-    const a = i / HOLES * Math.PI * 2, x = c + Math.cos(a) * hr, y = c + Math.sin(a) * hr, jp = i === JP_HOLE;
-    g.beginPath(); g.arc(x, y, 30, 0, 7); g.fillStyle = jp ? PAL.gold : cols[(i + 1) % 5]; g.fill();
-    g.beginPath(); g.arc(x, y, 17, 0, 7); g.fillStyle = PAL.indigo; g.fill();
-    g.save(); g.translate(x, y); g.rotate(a + Math.PI / 2);
-    g.font = '800 24px Nunito, sans-serif'; g.textAlign = 'center'; g.fillStyle = PAL.cream;
-    g.fillText(jp ? 'JP' : '30', 0, -36); g.restore();
-  }
-  g.beginPath(); g.arc(c, c, 46, 0, 7); g.fillStyle = PAL.coral; g.fill();
-  drawSymbol(g, 'firework', c, c, 70);
   return tex(cv);
 }

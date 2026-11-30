@@ -20,7 +20,7 @@ Works on desktop and phones. Everything is saved locally in your browser.
 | | Game | |
 |---|---|---|
 | 🐱 | **[Purrdozer](games/purrdozer/)** | Push oceans of gems into the crusher and watch them pour out as gold. |
-| 🏮 | **[Coin Matsuri](games/coin-matsuri/)** | Endless medal pusher, topple tall coin towers and hit the jackpot. |
+| 🏮 | **[Coin Matsuri](games/coin-matsuri/)** | Endless medal pusher: topple tall coin towers, one nudge at a time. |
 
 More boxes are on the way.
 

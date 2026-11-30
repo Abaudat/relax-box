@@ -78,3 +78,9 @@ Options: soft arcade / evening festival ambience / coins only.
 ### Spec approval (user)
 - Approved the Coin Matsuri spec draft as presented. Spec lives at `games/coin-matsuri/spec/spec.md`.
 - User note: start with the lightweight custom physics, but **we might need to go full physics** (rigid bodies) if it doesn't sell the towers.
+
+### Coin Matsuri — prototype feedback 1 (user)
+- Physics feel good.
+- Way too bright; too zoomed out on phone (vertical space unused).
+- Objects have no outlines, they merge together; gates and other details too faint.
+- **Remove the slot, the checker gates, the showers (and so the jackpot)**. Keep only the two tiers and the coins. When a tower is toppled, a new one is simply added back.

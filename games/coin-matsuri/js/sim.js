@@ -13,7 +13,6 @@ export const G = {
   UY: 4.2,         // upper stage floor height
   UP_MIN: -15.6, UP_MAX: -12.6, UP_PERIOD: 6.6, UP_H: 2.2,
   DROP_Z: -11.0, DROP_Y: 8.4,
-  LANES: [-4.6, 0, 4.6], LANE_HW: 0.42,
   CAP: 430,
 };
 const GRAV = -140;
@@ -50,7 +49,7 @@ export class Sim {
 
   addTower(x, z, n, o = {}) {
     const jit = [];
-    for (let i = 0; i < n; i++) jit.push([(Math.random() - 0.5) * 0.09, (Math.random() - 0.5) * 0.09, Math.random() * 6.283]);
+    for (let i = 0; i < n; i++) jit.push([0, 0, Math.random() * 6.283]);
     const tw = {
       id: nextId++, x, z, y: o.y ?? 0, vy: 0, vx: 0, vz: 0, px: x, pz: z, n, h: n * T,
       M: 14 + n * 0.6, state: (o.y ?? 0) > 0 ? 'drop' : 'stand', ang: 0, w: 0, lean: 0, color: o.color ?? 1, jit, landed: (o.y ?? 0) <= 0,
@@ -86,9 +85,7 @@ export class Sim {
   ground(c) {
     if (c.level === 1) {
       if (c.z <= G.LIP) return G.UY;
-      c.level = 0; // slid off the upper stage: check the gates it fell through
-      for (let i = 0; i < G.LANES.length; i++)
-        if (Math.abs(c.x - G.LANES[i]) < G.LANE_HW) this.events.push({ type: 'checker', lane: i, x: c.x });
+      c.level = 0; // slid off the upper stage
     }
     if (c.z > G.EDGE) return -Infinity;
     if (c.z < this.face && c.y >= G.PT - LAYER) return G.PT;

@@ -2,7 +2,6 @@
 // and a quiet festival loop (shinobue-like flute + taiko). Everything is gentle and capped.
 
 const YO = { D4: 293.66, E4: 329.63, G4: 392.0, A4: 440.0, B4: 493.88, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880.0, B5: 987.77, D6: 1174.66 };
-const RISE = ['D5', 'E5', 'G5', 'A5', 'B5', 'D6'];
 
 // 8 bars × 4 beats; [note | null, beats]
 const MELODY = [
@@ -128,79 +127,6 @@ export class Sound {
     if (!this.ok) return;
     const t = this.ctx.currentTime;
     this.tone(1800 + Math.random() * 200, t, { type: 'triangle', d: 0.04, vol: 0.03, pan, verb: 0.1 });
-  }
-
-  // ---------------------------------------------------------------- slot
-  tick() {
-    if (!this.ok) return;
-    this.tone(1100 + Math.random() * 60, this.ctx.currentTime, { type: 'triangle', d: 0.03, vol: 0.025, verb: 0.1 });
-  }
-  reelStop(i) {
-    if (!this.ok) return;
-    const t = this.ctx.currentTime;
-    this.tone(YO[['D5', 'E5', 'G5'][i] || 'A5'], t, { type: 'triangle', d: 0.18, vol: 0.07 });
-    this.noise(t, { d: 0.04, vol: 0.04, f: 1800, type: 'bandpass', q: 2 });
-  }
-  gate(lane) {
-    if (!this.ok) return;
-    const t = this.ctx.currentTime, f = YO[['A5', 'B5', 'D6'][lane] || 'A5'];
-    this.tone(f, t, { d: 0.9, vol: 0.06, verb: 0.5 });
-    this.tone(f * 2.76, t, { d: 0.3, vol: 0.015, verb: 0.5 });
-  }
-  reach() {
-    if (!this.ok) return;
-    const t = this.ctx.currentTime;
-    ['D5', 'G5', 'A5', 'D6'].forEach((n, i) => this.tone(YO[n], t + i * 0.09, { type: 'triangle', d: 0.25, vol: 0.05 }));
-  }
-  win(level = 1) {
-    if (!this.ok) return;
-    const t = this.ctx.currentTime;
-    const notes = level >= 3 ? [...RISE, 'B5', 'D6'] : level === 2 ? RISE : ['G5', 'A5', 'D6'];
-    notes.forEach((n, i) => {
-      this.tone(YO[n], t + i * 0.085, { type: 'triangle', d: 0.35, vol: 0.06, verb: 0.45 });
-      this.tone(YO[n] * 2, t + i * 0.085, { d: 0.2, vol: 0.015, verb: 0.45 });
-    });
-  }
-  miss() {
-    if (!this.ok) return;
-    const t = this.ctx.currentTime;
-    this.tone(YO.A4, t, { type: 'triangle', d: 0.2, vol: 0.03 });
-    this.tone(YO.G4, t + 0.12, { type: 'triangle', d: 0.25, vol: 0.025 });
-  }
-
-  // ---------------------------------------------------------------- jackpot
-  rollStart() {
-    if (!this.ok || this.roll) return;
-    const t = this.ctx.currentTime;
-    const s = this.ctx.createBufferSource(); s.buffer = this.noiseBuf; s.loop = true;
-    const f = this.ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 3;
-    const g = this.out(0, this.sfx, 0.2); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.3);
-    s.connect(f); f.connect(g); s.start(t);
-    this.roll = { s, g, f };
-  }
-  rollSpeed(k) { if (this.roll) this.roll.f.frequency.value = 500 + k * 900; }
-  rollStop() {
-    if (!this.roll) return;
-    const t = this.ctx.currentTime;
-    this.roll.g.gain.setTargetAtTime(0.0001, t, 0.08); this.roll.s.stop(t + 0.5);
-    this.roll = null;
-  }
-  holeIn(jp) {
-    if (!this.ok) return;
-    const t = this.ctx.currentTime;
-    this.tone(jp ? YO.D6 : YO.A5, t, { d: 1.2, vol: 0.08, verb: 0.6 });
-    this.tone((jp ? YO.D6 : YO.A5) * 1.5, t + 0.12, { d: 1.0, vol: 0.04, verb: 0.6 });
-  }
-  firework(pan = 0) {
-    if (!this.ok) return;
-    const t = this.ctx.currentTime;
-    // muffled launch whistle, soft boom, delayed crackle
-    const w = this.tone(700, t, { type: 'sine', a: 0.05, d: 0.45, vol: 0.02, pan, verb: 0.3 });
-    w.frequency.exponentialRampToValueAtTime(1500, t + 0.45);
-    const b = t + 0.5;
-    this.noise(b, { d: 0.9, vol: 0.13, f: 260, a: 0.01, pan, verb: 0.6 });
-    const o = this.tone(90, b, { d: 0.6, vol: 0.12, pan, verb: 0.5 }); o.frequency.exponentialRampToValueAtTime(45, b + 0.5);
-    for (let i = 0; i < 14; i++) this.noise(b + 0.35 + Math.random() * 0.7, { d: 0.02, vol: 0.02, f: 4000, type: 'highpass', pan: pan + (Math.random() - .5) * .8, verb: 0.4 });
   }
 
   // ---------------------------------------------------------------- music

@@ -29,12 +29,12 @@ export const GAMES = [
       ja: 'コインまつり', 'zh-Hans': '代币祭', 'zh-Hant': '代幣祭',
     },
     desc: {
-      en: 'Endless medal pusher, topple tall coin towers and hit the jackpot.',
-      es: 'Empujador de medallas infinito: derriba altas torres de monedas y consigue el jackpot.',
-      fr: 'Un pousse-pièces sans fin : faites tomber de hautes tours de pièces et décrochez le jackpot.',
-      ja: '終わらないメダルプッシャー。高いメダルタワーを崩して、ジャックポットを当てよう。',
-      'zh-Hans': '永不停歇的推币机：推倒高高的代币塔，赢下大奖。',
-      'zh-Hant': '永不停歇的推幣機：推倒高高的代幣塔，贏下大獎。',
+      en: 'Endless medal pusher: topple tall coin towers, one nudge at a time.',
+      es: 'Empujador de medallas infinito: derriba altas torres de monedas, empujón a empujón.',
+      fr: 'Un pousse-pièces sans fin : faites tomber de hautes tours de pièces, petit à petit.',
+      ja: '終わらないメダルプッシャー。高いメダルタワーを、少しずつ押して崩そう。',
+      'zh-Hans': '永不停歇的推币机：一点一点，推倒高高的代币塔。',
+      'zh-Hant': '永不停歇的推幣機：一點一點，推倒高高的代幣塔。',
     },
   },
 ];
