@@ -84,13 +84,14 @@ body { overscroll-behavior: none; }
 }
 .box:hover, .box.sel, .box:focus-visible, .box.pull { animation: none; }
 /* little cream name label pinned to the shelf lip */
-.box .tag {
+.tagslot { container-type: size; z-index: 5; }
+.box .tag, .tagslot .tag {
   position: absolute; left: 50%; top: 90%; z-index: 2; transform: translateX(-50%) rotate(-1.5deg);
   padding: .18em .6em .22em; border-radius: .45em; white-space: nowrap; pointer-events: none;
   font: 700 clamp(11px, 15cqw, 16px)/1.1 var(--rb-font-title); color: var(--rb-night);
   background: var(--rb-cream); box-shadow: 0 2px 5px rgba(20,12,8,.45), inset 0 -2px 0 rgba(107,70,48,.18);
 }
-.box .tag::before { /* tiny brass pin */
+.box .tag::before, .tagslot .tag::before { /* tiny brass pin */
   content: ''; position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px;
   border-radius: 50%; background: #c99a5a; box-shadow: 0 1px 1px rgba(0,0,0,.4);
 }

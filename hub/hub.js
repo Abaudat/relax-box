@@ -143,13 +143,14 @@ function buildShelf() {
   const games = getOrder(GAMES);
   if (games.length > F.slots.length) console.warn('Relax Box: more games than shelf slots');
   shelf.style.setProperty('--n', games.length);
-  const empties = [];
+  const empties = [], tagLayer = [];
   F.slots.forEach((s, i) => {
-    if (i < games.length) { const b = makeBox(games[i], s, F.box ? F.box.replace('{id}', games[i].id) : games[i].box); b.style.setProperty('--i', i); shelf.appendChild(b); if (i === 0) addHint(b); return; }
+    if (i < games.length) { const b = makeBox(games[i], s, F.box ? F.box.replace('{id}', games[i].id) : games[i].box); b.style.setProperty('--i', i); shelf.appendChild(b); tagLayer.push(b._tagSlot); if (i === 0) addHint(b); return; }
     const el = document.createElement('div');
     el.className = 'slot'; el.setAttribute('aria-hidden', 'true'); place(el, s);
     shelf.appendChild(el); empties.push([el, i]);
   });
+  for (const t of tagLayer) shelf.appendChild(t); // name tags above every box
   const fill = list => {
     for (const [el, i] of empties) {
       if (list.length) {
@@ -173,6 +174,7 @@ function makeBox(game, s, src) {
   im.src = src;
   const fb = document.createElement('span'); fb.className = 'fallback';
   el.append(im, fb);
+  const ts = document.createElement('div'); ts.className = 'slot tagslot'; ts.setAttribute('aria-hidden', 'true'); place(ts, s); el._tagSlot = ts;
   labelBox(el, game);
   el.addEventListener('pointerdown', e => { lastPointer = e.pointerType; });
   el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !opening) showCard(el, game); });
@@ -190,8 +192,9 @@ function labelBox(el, game) {
   const g = GAMES.find(x => x.id === game.id) || game;
   el.setAttribute('aria-label', `${pick(g.name)} — ${pick(g.desc)}`);
   el.querySelector('.fallback').textContent = pick(g.name);
-  let tag = el.querySelector('.tag');
-  if (!tag) { tag = document.createElement('span'); tag.className = 'tag'; tag.setAttribute('aria-hidden', 'true'); el.appendChild(tag); }
+  const host = el._tagSlot || el;
+  let tag = host.querySelector('.tag');
+  if (!tag) { tag = document.createElement('span'); tag.className = 'tag'; tag.setAttribute('aria-hidden', 'true'); host.appendChild(tag); }
   tag.textContent = pick(g.name);
 }
 const HINT_KEY = 'relaxbox.openedOnce';
