@@ -17,7 +17,7 @@ Tall coin towers creep toward the edge a few millimetres at a time, then suddenl
 
 ## Core loop
 1. **Insert:** coins are free and unlimited. Tap/click anywhere across the back of the cabinet to drop a coin at that position; hold to stream (~5 coins/s).
-2. **Upper stage:** dropped coins land on the upper stage, where a slow pusher sweeps them forward and down onto the lower field. Three **checker pockets** sit in the back wall of the upper stage; a coin entering one earns a slot spin.
+2. **Upper stage:** dropped coins land on the upper stage, where a slow pusher sweeps them forward and down onto the lower field. Three **checker gates** stand over lanes on the front lip of the upper stage; a coin dropping through one earns a slot spin. Aiming at a lane makes hits more likely.
 3. **Lower field:** the main pusher moves back and forth. **Coin towers** (20–40 stacked coins) stand on it; 2–3 at a time. The coin tide nudges them forward. When a tower's base overhangs the front edge, it tips and breaks into a cascade of loose coins over the lip.
 4. **Winnings:** every coin falling over the front edge adds 1 to the winnings tally. The sides are walled; nothing is lost. Winnings are a number only — never spent.
 
