@@ -84,3 +84,7 @@ Options: soft arcade / evening festival ambience / coins only.
 - Way too bright; too zoomed out on phone (vertical space unused).
 - Objects have no outlines, they merge together; gates and other details too faint.
 - **Remove the slot, the checker gates, the showers (and so the jackpot)**. Keep only the two tiers and the coins. When a tower is toppled, a new one is simply added back.
+
+### Coin Matsuri — full physics trial (user request)
+- User: "Let's try a version with full physics." Built as an opt-in variant at `?physics=full` (Rapier rigid bodies) so both can be compared; the lightweight solver stays the default until the user picks.
+- Full-physics design: coins are rounded-cylinder rigid bodies; pushers are kinematic; each tower is a single rigid cylinder that genuinely tips under gravity and breaks into individual coin bodies once it leans past 20°. Upper pusher stroke lengthened and coin friction lowered so real-friction heaps keep flowing over the lip.

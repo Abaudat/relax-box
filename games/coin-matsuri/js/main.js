@@ -16,7 +16,7 @@ setLang(RB.getLang());
 document.documentElement.lang = RB.getLang();
 
 const $ = id => document.getElementById(id);
-const SAVE_KEY = 'coinmatsuri.save.v2';
+const SAVE_KEY = /[?&]physics=full/.test(location.search) ? 'coinmatsuri.full.v1' : 'coinmatsuri.save.v2';
 const TOWERS = 3;
 const isTouch = matchMedia('(pointer: coarse)').matches;
 const lowEnd = isTouch && (navigator.hardwareConcurrency || 4) <= 4;
@@ -54,7 +54,9 @@ const lanternGlow = new THREE.PointLight('#ffb98a', 14, 30, 1.6); lanternGlow.po
 
 // ------------------------------------------------------------------ systems
 const sound = new Sound(); sound.muted = RB.isMuted();
-const sim = new Sim();
+// ?physics=full switches to rigid-body physics (Rapier); the default is the lightweight solver
+const FULL = /[?&]physics=full/.test(location.search);
+const sim = FULL ? await (await import('./rsim.js')).createRapierSim({ step: lowEnd ? 1 / 90 : 1 / 120 }) : new Sim(); // Rapier only loads when asked for
 const cab = buildCabinet(scene);
 const fx = new Sparkles(scene);
 
@@ -79,7 +81,7 @@ function renderCoins() {
     if (n >= MAX_INST) break;
     if (c.y < -8) continue;
     dummy.position.set(c.x, c.y + T / 2, c.z);
-    dummy.rotation.set(c.rx, c.yaw, c.rz);
+    if (c.q) dummy.quaternion.set(c.q.x, c.q.y, c.q.z, c.q.w); else dummy.rotation.set(c.rx, c.yaw, c.rz);
     dummy.updateMatrix();
     coinsMesh.setMatrixAt(n, dummy.matrix);
     coinsMesh.setColorAt(n, colors[c.color] || colors[0]);
@@ -90,7 +92,7 @@ function renderCoins() {
     for (let i = 0; i < tw.n && n < MAX_INST; i++) {
       sim.towerCoin(tw, i, tmp);
       dummy.position.set(tmp.x, tmp.y + T / 2, tmp.z);
-      dummy.rotation.set(tmp.rx, tw.id * 0.7, 0);
+      if (tmp.q) dummy.quaternion.set(tmp.q.x, tmp.q.y, tmp.q.z, tmp.q.w); else dummy.rotation.set(tmp.rx, tw.id * 0.7, 0);
       dummy.updateMatrix();
       coinsMesh.setMatrixAt(n, dummy.matrix);
       coinsMesh.setColorAt(n, colors[tw.color] || colors[1]);
@@ -222,7 +224,7 @@ function dropTower(delay = 0) {
     pendingTowers--;
     const p = sim.towerSpot();
     const n = 20 + ((Math.random() * 21) | 0);
-    sim.addTower(p.x, p.z, n, { y: 20, color: 1 + ((Math.random() * (COIN_COLORS.length - 1)) | 0) });
+    sim.addTower(p.x, p.z, n, { y: FULL ? 7 : 20, color: 1 + ((Math.random() * (COIN_COLORS.length - 1)) | 0) });
   });
 }
 
@@ -264,7 +266,7 @@ function save() {
 }
 function load() {
   try {
-    const d = JSON.parse(localStorage.getItem(SAVE_KEY) || localStorage.getItem('coinmatsuri.save.v1') || 'null');
+    const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (!d || !d.f || !d.f.c || d.f.c.length < 20) return false;
     winnings = shownWin = d.w | 0;
     sim.load(d.f);
@@ -312,4 +314,4 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 
-window.__cm = { sim, dropCoin, dropTower, get winnings() { return winnings; } };
+window.__cm = { sim, FULL, dropCoin, dropTower, get winnings() { return winnings; } };

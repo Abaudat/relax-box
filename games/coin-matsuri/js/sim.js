@@ -12,7 +12,7 @@ export const G = {
   P_MIN: -8, P_MAX: -4.2, P_PERIOD: 4.4,
   UY: 4.2,         // upper stage floor height
   UP_MIN: -15.6, UP_MAX: -12.6, UP_PERIOD: 6.6, UP_H: 2.2,
-  DROP_Z: -11.0, DROP_Y: 8.4,
+  DROP_Z: -9.5, DROP_Y: 8.4,
   CAP: 430,
 };
 const GRAV = -140;
