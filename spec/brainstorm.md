@@ -74,3 +74,7 @@ Options: summer matsuri / maneki-neko lucky cat / wagashi sweets shop.
 ### Sound
 Options: soft arcade / evening festival ambience / coins only.
 - **User picked: soft arcade**: gentle clinks, mellow slot jingles, muffled fireworks, low flute + taiko festival loop. Procedural.
+
+### Spec approval (user)
+- Approved the Coin Matsuri spec draft as presented. Spec lives at `games/coin-matsuri/spec/spec.md`.
+- User note: start with the lightweight custom physics, but **we might need to go full physics** (rigid bodies) if it doesn't sell the towers.
