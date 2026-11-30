@@ -1,4 +1,4 @@
-// Coin Matsuri — palette and canvas-drawn art (slot symbols, coin faces, panel patterns, marquee, jackpot dish).
+// Coin Matsuri — palette and canvas-drawn art (symbols, coin faces, panel patterns, marquee).
 import * as THREE from 'three';
 
 export const PAL = {
