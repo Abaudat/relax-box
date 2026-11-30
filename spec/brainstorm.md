@@ -33,3 +33,44 @@ Idea floated: Purrdozer's cat becomes the Relax Box house cat, present in the ro
 
 ### Session 1 — prototype feedback
 - User: remove the cushion from the armchair; leave only the cat. (Pillow and draped blanket removed.)
+
+## Session 2 — 2026-11-30 — Coin pusher
+
+### Direction (user)
+- Add a **coin pusher** minigame. Of the directions proposed (lamplit arcade pusher / prize pusher / rainwater pusher), closest to the classic pusher, but **more arcadey than lamplit**: keep Relax Box's soft tones, but **colorful**.
+- Theme: **Japanese arcade medal game**.
+- Core fantasy: **tall towers of coins** that get pushed little by little, then suddenly fall and break down.
+
+### Medal-game machinery
+Options: pure pusher / pusher + slot / full medal game (slot + jackpot).
+- **User picked: full medal game.**
+- Economy (user): **never runs out**. Inserted coins are free and unlimited; coins that fall off the edge are a "reward" counted separately, never spent to play.
+
+### Winnings
+Options: just a number / prize counter (gachapon) / machine upgrades.
+- **User picked: just a number**, a big satisfying tally, never spent.
+
+### Camera & style
+Options: 3D player's-seat view / 3D top-down diorama / 2D side view.
+- **User picked: real 3D, player's-seat view**, looking down through the cabinet glass.
+- Note: Purrdozer's full rigid-body coin experiment was reverted; plan is scripted towers + lightweight coin simulation.
+
+### Input
+Options: aim & drop / swinging launcher / shooter dial.
+- **User picked: aim & drop**: tap/click anywhere across the back to drop a coin there; hold to stream.
+
+### Cabinet theme
+Options: summer matsuri / maneki-neko lucky cat / wagashi sweets shop.
+- **User picked: summer matsuri**: lanterns, goldfish, fireworks, yukata patterns. Jackpot = fireworks.
+
+### Loop (proposed, user approved as-is)
+- Two tiers: upper stage with a slow pusher receives dropped coins; three checker pockets on its back wall. Lower field with the main pusher holds coin towers (20–40 coins). The tide nudges towers forward; when one overhangs the edge it tips and breaks into a cascade into the winnings.
+- Slot: checker pocket → 3-reel slot on the cabinet screen (goldfish, fan, daruma, lantern, firework). Pairs / small triples → coin shower from side chutes. Lantern triple → a new tower drops onto the field. Firework triple → jackpot ball.
+- Jackpot: glowing ball rolls a spiral track on top of the cabinet into one of several holes; most = medium shower; JP hole = fireworks show + several towers + coin waterfall.
+
+### Name & pitch (user)
+- **Coin Matsuri** — *"Endless medal pusher, topple tall coin towers and hit the jackpot."*
+
+### Sound
+Options: soft arcade / evening festival ambience / coins only.
+- **User picked: soft arcade**: gentle clinks, mellow slot jingles, muffled fireworks, low flute + taiko festival loop. Procedural.
