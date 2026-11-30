@@ -19,6 +19,7 @@ document.documentElement.lang = RB.getLang();
 const $ = id => document.getElementById(id);
 const SAVE_KEY = 'coinmatsuri.full.v1';
 const TOWERS = 3;
+const TOWER_COIN_VALUE = 5; // coloured tower coins are worth more than plain gold ones
 const isTouch = matchMedia('(pointer: coarse)').matches;
 const lowEnd = isTouch && (navigator.hardwareConcurrency || 4) <= 4;
 
@@ -234,7 +235,7 @@ function handleEvents() {
     switch (ev.type) {
       case 'land': sound.clink(Math.min(1, ev.v / 40), ev.x / G.W); break;
       case 'win':
-        winnings++; popAcc++; popT = 0.5;
+        { const v = ev.color ? TOWER_COIN_VALUE : 1; winnings += v; popAcc += v; popT = 0.5; }
         cab.edgeMat.emissiveIntensity = Math.min(2, cab.edgeMat.emissiveIntensity + 0.25);
         if (clock - lastWinSound > 0.06) { lastWinSound = clock; sound.clink(0.35, ev.x / G.W, true); }
         break;

@@ -21,7 +21,7 @@ Tall coin towers creep toward the edge a few millimetres at a time, then suddenl
 2. **Upper tier:** coins fall onto the **slate**, a table that slides in and out of the back wall. Coins ride it forward; as it retracts, the back wall scrapes them off its front edge onto the upper stage, where the slate's face pushes them over the lip onto the lower field.
 3. **Lower field:** the main pusher moves back and forth. **Coin towers** (20–40 stacked coins in festival colours) stand on it, three at a time. The coin tide nudges them forward. When a tower's base reaches the front edge, it tips and breaks into a cascade of loose coins over the lip.
 4. **Towers return:** after a tower falls, a new one drops in from above onto a free spot of the lower field.
-5. **Winnings:** every coin falling over the front edge adds 1 to the winnings tally. The sides are walled; nothing is lost. Winnings are a number only — never spent.
+5. **Winnings:** every gold coin falling over the front edge adds 1 to the winnings tally; every coloured coin from a tower adds 5, so a toppled tower pays 100–200. The sides are walled; nothing is lost. Winnings are a number only — never spent.
 
 ## Physics
 - Rigid-body simulation (Rapier, loaded from a CDN as WebAssembly).

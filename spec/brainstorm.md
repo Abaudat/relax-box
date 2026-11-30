@@ -90,3 +90,4 @@ Options: soft arcade / evening festival ambience / coins only.
 - Full-physics design: coins are rounded-cylinder rigid bodies; pushers are kinematic; each tower is a single rigid cylinder that genuinely tips under gravity and breaks into individual coin bodies once it leans past 20°. Upper pusher stroke lengthened and coin friction lowered so real-friction heaps keep flowing over the lip.
 - **User decision:** full physics is better — keep it. The lightweight solver is removed.
 - User: move the coin chute higher so coins drop onto the moving slate (upper pusher). Implemented the classic arrangement: coins land on the slate, ride it, and the back wall scrapes them off as it retracts.
+- User: make the towers worth more points. Coloured tower coins now count 5 each (a tower pays 100–200).
