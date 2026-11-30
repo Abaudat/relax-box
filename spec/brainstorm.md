@@ -88,3 +88,5 @@ Options: soft arcade / evening festival ambience / coins only.
 ### Coin Matsuri — full physics trial (user request)
 - User: "Let's try a version with full physics." Built as an opt-in variant at `?physics=full` (Rapier rigid bodies) so both can be compared; the lightweight solver stays the default until the user picks.
 - Full-physics design: coins are rounded-cylinder rigid bodies; pushers are kinematic; each tower is a single rigid cylinder that genuinely tips under gravity and breaks into individual coin bodies once it leans past 20°. Upper pusher stroke lengthened and coin friction lowered so real-friction heaps keep flowing over the lip.
+- **User decision:** full physics is better — keep it. The lightweight solver is removed.
+- User: move the coin chute higher so coins drop onto the moving slate (upper pusher). Implemented the classic arrangement: coins land on the slate, ride it, and the back wall scrapes them off as it retracts.

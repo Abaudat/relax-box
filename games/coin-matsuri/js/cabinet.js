@@ -1,6 +1,6 @@
 // Coin Matsuri — the cabinet: playfield, pushers, upper stage, coin carriage, back panel, marquee and lanterns.
 import * as THREE from 'three';
-import { G, R } from './sim.js';
+import { G, R } from './config.js';
 import { PAL, fieldTexture, stripeTexture, backPanelTexture, marqueeTexture } from './art.js';
 
 const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0, ...o });
@@ -19,8 +19,8 @@ function roundedBox(w, h, d, r, m) {
   const me = new THREE.Mesh(geo, m); me.castShadow = true; me.receiveShadow = true; return me;
 }
 
-export const BACK_Z = -16.4;
-export const TOP_Y = G.UY + 14.2; // top of the cabinet (for framing)
+export const BACK_Z = G.BACK;
+export const TOP_Y = G.UY + 16.6; // top of the cabinet (for framing)
 
 export function buildCabinet(scene) {
   const root = new THREE.Group(); scene.add(root);
@@ -83,7 +83,7 @@ export function buildCabinet(scene) {
     l.position.set(-W + 0.6 + i * (2 * W - 1.2) / 14, (G.UY + G.PT) / 2 + 0.2, G.LIP + 0.02); root.add(l); out.faceLamps.push(m);
   }
   // upper pusher
-  out.upPusher = new THREE.Mesh(new THREE.BoxGeometry(2 * W - 0.05, G.UP_H, 10), [mat(PAL.mintDeep), mat(PAL.mintDeep), mat(PAL.mint), mat(PAL.mintDeep), mat(PAL.mint), mat(PAL.mintDeep)]);
+  out.upPusher = new THREE.Mesh(new THREE.BoxGeometry(2 * W - 0.05, G.UP_H, 12), [mat(PAL.mintDeep), mat(PAL.mintDeep), mat(PAL.mint), mat(PAL.mintDeep), mat(PAL.mint), mat(PAL.mintDeep)]);
   out.upPusher.castShadow = out.upPusher.receiveShadow = true;
   root.add(out.upPusher);
 
@@ -103,7 +103,7 @@ export function buildCabinet(scene) {
   bp.position.set(0, G.UY + bpH / 2, BACK_Z); bp.receiveShadow = true; root.add(bp);
   const mw = 2 * W - 0.4;
   const mq = new THREE.Mesh(new THREE.PlaneGeometry(mw, mw / 4), new THREE.MeshStandardMaterial({ map: marqueeTexture(), roughness: 0.6, emissive: '#ffffff', emissiveIntensity: 0.06 }));
-  mq.position.set(0, G.UY + 8.4, BACK_Z + 0.6); root.add(mq);
+  mq.position.set(0, G.UY + 11.3, BACK_Z + 0.6); root.add(mq);
 
   // ---- paper lanterns along the top beam
   out.lanterns = [];
@@ -119,7 +119,7 @@ export function buildCabinet(scene) {
 
   out.update = (sim, t) => {
     out.pusher.position.set(0, G.PT / 2, sim.face - pusherLen / 2);
-    out.upPusher.position.set(0, G.UY + G.UP_H / 2, sim.upFace - 5);
+    out.upPusher.position.set(0, G.UY + G.UP_H / 2, sim.upFace - 6);
     for (const l of out.lanterns) l.g.rotation.z = Math.sin(t * 0.9 + l.ph) * 0.05;
     out.faceLamps.forEach((m, i) => { m.emissiveIntensity = 0.3 + 0.3 * (0.5 + 0.5 * Math.sin(t * 2.2 - i * 0.7)); });
     out.edgeMat.emissiveIntensity += (0.2 - out.edgeMat.emissiveIntensity) * 0.05;

@@ -1,9 +1,9 @@
-// Coin Matsuri — full rigid-body physics (Rapier). Same interface as sim.js.
+// Coin Matsuri — rigid-body physics (Rapier).
 // Coins are rounded-cylinder rigid bodies. Pushers are kinematic boxes. A tower is one rigid cylinder
 // (a stack of n coins) that really tips under gravity; once it leans past BREAK_TILT it breaks into
 // n individual coin bodies carrying its motion.
 import RAPIER from '@dimforge/rapier3d-compat';
-import { G, R, T } from './sim.js';
+import { G, R, T } from './config.js';
 
 const GRAV = -90, MAX_STEPS = 5;
 let STEP = 1 / 120;
@@ -11,11 +11,10 @@ const BREAK_TILT = Math.cos(20 * Math.PI / 180), TIP_TILT = Math.cos(5 * Math.PI
 const VMAX = 40;
 
 /** step: physics rate (phones with few cores get 1/90) */
-export async function createRapierSim({ step = 1 / 120 } = {}) { STEP = step; await RAPIER.init(); return new RapierSim(); }
+export async function createPhysics({ step = 1 / 120 } = {}) { STEP = step; await RAPIER.init(); return new Physics(); }
 
-class RapierSim {
+class Physics {
   constructor() {
-    this.full = true;
     const w = this.world = new RAPIER.World({ x: 0, y: GRAV, z: 0 });
     w.timestep = STEP;
     w.integrationParameters.numSolverIterations = 4;
@@ -36,24 +35,25 @@ class RapierSim {
     // upper stage: its front face is the scraper for coins riding on the pusher
     const stBot = G.PT + 0.14;
     fixed(W + 1, (G.UY - stBot) / 2, 12, 0, (G.UY + stBot) / 2, G.LIP - 12);
-    // back wall behind the upper pusher
-    fixed(W + 1, 8, 0.5, 0, G.UY + 6, -24);
+    // back wall above the upper slate: as the slate retracts, coins riding on it are scraped off its front
+    const scBot = G.UY + G.UP_H + 0.1;
+    fixed(W + 1, 8, 0.5, 0, scBot + 8, G.BACK - 0.5);
 
     const kin = (hx, hy, hz) => {
       const b = w.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased());
       w.createCollider(RAPIER.ColliderDesc.cuboid(hx, hy, hz).setFriction(0.5), b);
       return b;
     };
-    this.pusherLen = 7; this.upLen = 5;
+    this.pusherLen = 7; this.upLen = 6;
     this.pusher = kin(W - 0.02, G.PT / 2, this.pusherLen);
     this.pusher.collider(0).setFriction(0.2);
     this.upPusher = kin(W - 0.02, G.UP_H / 2, this.upLen);
+    this.upPusher.collider(0).setFriction(0.6); // coins ride the slate
     this.placePushers(true);
   }
 
   pusherAt(t) { return G.P_MIN + (G.P_MAX - G.P_MIN) * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / G.P_PERIOD)); }
-  // the upper pusher reaches further so real-friction heaps keep flowing over the lip
-  upAt(t) { return G.UP_MIN + (-10.9 - G.UP_MIN) * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / 5.2)); }
+  upAt(t) { return G.UP_MIN + (G.UP_MAX - G.UP_MIN) * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / G.UP_PERIOD)); }
   placePushers(teleport) {
     this.face = this.pusherAt(this.t); this.upFace = this.upAt(this.t);
     const p = { x: 0, y: G.PT / 2, z: this.face - this.pusherLen }, u = { x: 0, y: G.UY + G.UP_H / 2, z: this.upFace - this.upLen };
@@ -184,8 +184,6 @@ class RapierSim {
       if (c.pvy < -8 && v.y > -1) c.quiet = false;
       c.pvy = v.y;
       this.sync(c);
-      // coins that bounced onto the upper pusher's top slide back off it
-      if (c.y > G.UY + G.UP_H - 0.3 && c.z < this.upFace + 0.4) b.setLinvel({ x: v.x, y: v.y, z: Math.max(v.z, 4) }, true);
       if (c.y < -7 || c.z > G.EDGE + 12) {
         this.events.push({ type: 'win', x: c.x, color: c.color });
         this.removeCoin(i);

@@ -17,17 +17,19 @@ Tall coin towers creep toward the edge a few millimetres at a time, then suddenl
 - **Visuals:** summer matsuri — paper lanterns, goldfish, yukata patterns.
 
 ## Core loop
-1. **Insert:** coins are free and unlimited. Tap/click anywhere to drop a coin at that position across the cabinet; hold to stream (~5 coins/s). A coin carriage on a rail shows where coins drop.
-2. **Upper stage:** dropped coins land on the upper stage, where a slow pusher sweeps them forward and down onto the lower field.
+1. **Insert:** coins are free and unlimited. Tap/click anywhere to drop a coin at that position across the cabinet; hold to stream (~5 coins/s). A coin chute on a rail high on the back wall shows where coins drop.
+2. **Upper tier:** coins fall onto the **slate**, a table that slides in and out of the back wall. Coins ride it forward; as it retracts, the back wall scrapes them off its front edge onto the upper stage, where the slate's face pushes them over the lip onto the lower field.
 3. **Lower field:** the main pusher moves back and forth. **Coin towers** (20–40 stacked coins in festival colours) stand on it, three at a time. The coin tide nudges them forward. When a tower's base reaches the front edge, it tips and breaks into a cascade of loose coins over the lip.
 4. **Towers return:** after a tower falls, a new one drops in from above onto a free spot of the lower field.
 5. **Winnings:** every coin falling over the front edge adds 1 to the winnings tally. The sides are walled; nothing is lost. Winnings are a number only — never spent.
 
 ## Physics
-- Custom lightweight simulation (no rigid-body library).
-- Loose coins are flat discs that slide, collide and stack; pinched coins ride up onto their neighbours; pushers push them; they fall off ledges.
-- Towers are scripted stacks: they slide as a unit when pushed, lean once they overhang, then tip and burst into loose coins.
-- Soft cap of ~430 loose coins on the field for phone performance.
+- Rigid-body simulation (Rapier, loaded from a CDN as WebAssembly).
+- Coins are rounded-cylinder rigid bodies: they slide, tumble, roll on edge, lean on each other and pile up.
+- The slate and the lower pusher are kinematic bodies; the back wall and the upper stage's front face act as scrapers.
+- A tower is a single rigid column (a stack of n coins) that really tips under gravity; once it leans past 20° it breaks into its n individual coins, which keep its motion. A falling tower clears its landing spot so it lands upright.
+- Speeds are clamped so pinched coins never explode; phones with few cores step the physics at 90 Hz instead of 120 Hz.
+- Soft cap of ~430 loose coins on the field.
 
 ## Presentation
 - **Camera:** fixed 3D seated view looking down through the glass at both tiers, with the cabinet's festival marquee above. On phones (portrait) the field fills the screen height as well as its width; on desktop the whole cabinet is framed.
